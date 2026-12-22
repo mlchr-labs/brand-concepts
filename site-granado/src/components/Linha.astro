@@ -1,0 +1,53 @@
+---
+import Foto from './Foto.astro';
+import Rotulo from './Rotulo.astro';
+import Ornamento from './Ornamento.astro';
+import { decadas } from '../dados';
+---
+<section class="linha" id="linha" aria-labelledby="linha-titulo">
+  <div class="linha-palco">
+    <div class="linha-cabeca">
+      <div class="linha-titulo">
+        <Ornamento class="ornamento--pequeno" />
+        <h2 id="linha-titulo">Uma prateleira cheia de histórias</h2>
+        <p class="dica" aria-hidden="true">Role a página para avançar</p>
+      </div>
+      <nav class="regua" aria-label="Décadas">
+        <ol>
+          {decadas.map((d, i) => (
+            <li>
+              <a href={`#${d.id}`} data-indice={i}>
+                <span class="regua-marca" aria-hidden="true"></span>
+                <span class="regua-ano">{d.ano}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <span class="regua-linha" aria-hidden="true"><i></i></span>
+      </nav>
+    </div>
+    <div class="pista">
+      <ol class="trilho">
+        {decadas.map((d) => (
+          <li class="painel" id={d.id}>
+            <div class="painel-texto">
+              <h3>
+                <span class="ano">{d.ano}</span>
+                <span class="so-leitor">: </span>
+                <span class="titulo">{d.titulo}</span>
+              </h3>
+              <Ornamento class="ornamento--pequeno" />
+              <p class="frase">{d.frase}</p>
+              <p class="legenda">Rótulo ilustrativo: {d.produto}.</p>
+            </div>
+            <figure class="painel-foto">
+              <Foto src={d.imagem} alt={d.alt} larguras={[480, 720, 960, 1440]} sizes="(max-width: 900px) 80vw, 32rem" />
+              <Rotulo estilo={d.estilo} produto={d.produto} detalhe={d.detalhe} />
+            </figure>
+          </li>
+        ))}
+      </ol>
+      <div class="rodape-azulejo" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>

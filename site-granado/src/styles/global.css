@@ -1,0 +1,203 @@
+:root {
+  --creme: #F3EAD8;
+  --creme-claro: #FAF4E6;
+  --verde: #1F4D3A;
+  --verde-fundo: #163A2B;
+  --ouro: #B08D4A; /* só ornamento sobre creme; sobre verde, só texto grande (24px ou mais) */
+  --vinho: #6E1F2B;
+  --titulo: 'Playfair Display', Georgia, serif;
+  --texto: 'EB Garamond', Georgia, serif;
+  --rotulo: 'Cormorant SC', 'Playfair Display', Georgia, serif;
+  --margem: clamp(1.25rem, 4vw, 4rem);
+  /* papel de rótulo: ruído fino num módulo que se repete */
+  --papel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .16 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* azulejo: flor de quatro pétalas, em verde e dourado, para fundo creme */
+  --azulejo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%23F3EAD8'/%3E%3Crect x='1.5' y='1.5' width='77' height='77' fill='none' stroke='%231F4D3A' stroke-width='1.5'/%3E%3Cpath d='M40 8c8 10 8 18 0 32c-8-14-8-22 0-32zM72 40c-10 8-18 8-32 0c14-8 22-8 32 0zM40 72c-8-10-8-18 0-32c8 14 8 22 0 32zM8 40c10-8 18-8 32 0c-14 8-22 8-32 0z' fill='%231F4D3A'/%3E%3Ccircle cx='40' cy='40' r='6' fill='%23B08D4A'/%3E%3Cpath d='M0 0h14c0 8-6 14-14 14zM80 0v14c-8 0-14-6-14-14zM80 80H66c0-8 6-14 14-14zM0 80V66c8 0 14 6 14 14z' fill='%23B08D4A' opacity='.85'/%3E%3C/svg%3E");
+  /* azulejo em traço creme, para fundo verde */
+  --azulejo-claro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect x='1.5' y='1.5' width='77' height='77' fill='none' stroke='%23F3EAD8' stroke-width='1.5'/%3E%3Cpath d='M40 8c8 10 8 18 0 32c-8-14-8-22 0-32zM72 40c-10 8-18 8-32 0c14-8 22-8 32 0zM40 72c-8-10-8-18 0-32c8 14 8 22 0 32zM8 40c10-8 18-8 32 0c-14 8-22 8-32 0z' fill='%23F3EAD8'/%3E%3Ccircle cx='40' cy='40' r='6' fill='%23B08D4A'/%3E%3Cpath d='M0 0h14c0 8-6 14-14 14zM80 0v14c-8 0-14-6-14-14zM80 80H66c0-8 6-14 14-14zM0 80V66c8 0 14 6 14 14z' fill='%23B08D4A'/%3E%3C/svg%3E");
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { background: var(--creme); color: var(--verde); font-family: var(--texto); -webkit-font-smoothing: antialiased; }
+html.lenis, html.lenis body { height: auto; }
+body { overflow-x: clip; font-size: 1.125rem; line-height: 1.6; background: var(--papel), var(--creme); }
+img { display: block; max-width: none; }
+picture { display: contents; }
+a { color: inherit; text-underline-offset: 0.25em; }
+:focus-visible { outline: 3px solid var(--vinho); outline-offset: 3px; border-radius: 2px; }
+ol { list-style: none; padding: 0; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Peças comuns ---------- */
+.rotulo-sc { font: 600 clamp(1rem, 0.9rem + 0.5vw, 1.25rem) / 1.3 var(--rotulo); letter-spacing: 0.32em; color: var(--vinho); }
+.ornamento { display: flex; align-items: center; justify-content: center; gap: 0.875rem; color: var(--ouro); }
+.ornamento::before, .ornamento::after { content: ''; width: clamp(2.5rem, 12vw, 7.5rem); height: 1px; background: currentColor; }
+.ornamento svg { width: 1.375rem; height: 1.375rem; flex: none; }
+.ornamento--pequeno::before, .ornamento--pequeno::after { width: 2rem; }
+.ornamento--pequeno svg { width: 1rem; height: 1rem; }
+
+/* ---------- Abertura (estado final, legível sem JS) ---------- */
+.abertura { position: relative; min-height: 100svh; display: grid; place-items: center; overflow: hidden; isolation: isolate; padding: 6rem var(--margem) 7rem; text-align: center; }
+.abertura-fundo { position: absolute; inset: 0; z-index: -3; will-change: transform; }
+.abertura-fundo img { width: 100%; height: 100%; object-fit: cover; }
+.abertura-veu { position: absolute; inset: 0; z-index: -2; background: radial-gradient(ellipse 75% 70% at 50% 50%, rgb(243 234 216 / 0.95), rgb(243 234 216 / 0.86) 55%, rgb(243 234 216 / 0.5)); }
+.abertura-moldura { position: absolute; inset: clamp(0.75rem, 2vw, 1.5rem); z-index: -1; border: 1px solid var(--ouro); pointer-events: none; }
+.abertura-moldura::before { content: ''; position: absolute; inset: 5px; border: 1px solid var(--ouro); }
+.abertura-texto { display: grid; justify-items: center; gap: 1.25rem; max-width: 46rem; }
+.abertura-logo { width: clamp(13rem, 9rem + 14vw, 23.75rem); height: auto; }
+.abertura h1 { font: 500 clamp(2.5rem, 1.2rem + 6vw, 5.5rem) / 1.04 var(--titulo); letter-spacing: -0.01em; text-wrap: balance; }
+.abertura h1 em { color: var(--vinho); }
+.abertura-frase { max-width: 34rem; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3rem); font-style: italic; text-wrap: pretty; }
+.rolar { position: absolute; bottom: clamp(2rem, 6svh, 3.5rem); inset-inline: 0; margin-inline: auto; width: max-content; display: grid; justify-items: center; gap: 0.625rem; text-decoration: none; font: 600 1rem / 1.2 var(--rotulo); letter-spacing: 0.26em; color: var(--verde); }
+.rolar i { width: 1px; height: 2.75rem; background: var(--verde); transform-origin: top; }
+
+/* ---------- Linha do tempo: estado base é empilhado ---------- */
+.linha { padding-block: 5rem 2rem; overflow-x: clip; }
+.linha-cabeca { display: grid; justify-items: center; gap: 1.75rem; padding-inline: var(--margem); }
+.linha-titulo { display: grid; justify-items: center; gap: 0.5rem; text-align: center; }
+.linha h2 { font: 600 clamp(1.15rem, 1rem + 0.8vw, 1.5rem) / 1.3 var(--rotulo); letter-spacing: 0.26em; color: var(--vinho); }
+.dica { display: none; font-style: italic; font-size: 1rem; }
+
+.regua { position: relative; width: min(100%, 44rem); }
+.regua ol { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; }
+.regua a { position: relative; z-index: 1; display: grid; justify-items: center; gap: 0.4rem; padding: 0.5rem 0.25rem 0.375rem; text-decoration: none; }
+.regua-marca { width: 0.7rem; height: 0.7rem; rotate: 45deg; border: 1px solid var(--verde); background: var(--creme); transition: background-color 0.3s, border-color 0.3s, scale 0.3s; }
+.regua-ano { font: 600 clamp(1rem, 0.9rem + 0.5vw, 1.25rem) / 1 var(--rotulo); letter-spacing: 0.12em; }
+.regua a:hover .regua-marca { background: var(--ouro); }
+.regua a[aria-current] { color: var(--vinho); }
+.regua a[aria-current] .regua-marca { background: var(--vinho); border-color: var(--vinho); scale: 1.25; }
+.regua-linha { position: absolute; top: calc(0.5rem + 0.35rem); left: 10%; right: 10%; height: 1px; background: color-mix(in srgb, var(--ouro) 55%, var(--creme)); }
+.regua-linha i { position: absolute; inset: 0; background: var(--vinho); transform-origin: left; transform: scaleX(var(--p, 0)); }
+
+.trilho { display: grid; gap: 1rem; margin: 2.5rem 0 0; }
+.painel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'foto texto'; align-items: center; column-gap: clamp(2rem, 6vw, 6rem); width: min(100%, 72rem); margin-inline: auto; padding: 3rem var(--margem); }
+.painel:nth-child(even) { grid-template-areas: 'texto foto'; }
+.painel-foto { grid-area: foto; position: relative; margin: 0; padding: 0.6rem; justify-self: end; width: min(100%, 27rem); background: var(--creme-claro); border: 1px solid var(--ouro); box-shadow: 0 18px 30px -18px rgb(31 40 30 / 0.45); }
+.painel:nth-child(even) .painel-foto { justify-self: start; }
+.painel-foto img { width: 100%; height: auto; }
+.painel-texto { grid-area: texto; display: grid; gap: 0.875rem; justify-items: start; max-width: 28rem; }
+.painel h3 { font-weight: 500; }
+.ano { display: block; font: 600 clamp(4rem, 3rem + 6vw, 8.5rem) / 0.9 var(--rotulo); letter-spacing: 0.04em; color: var(--verde); }
+.titulo { display: block; margin-top: 0.5rem; font: italic 500 clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem) / 1.15 var(--titulo); color: var(--vinho); }
+.painel .ornamento { justify-content: flex-start; }
+.painel .ornamento::before { display: none; }
+.frase { font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem); }
+.legenda { font: 600 0.95rem / 1.3 var(--rotulo); letter-spacing: 0.18em; color: var(--vinho); }
+
+/* Rodapé de azulejo, só no modo pinado */
+.rodape-azulejo { display: none; }
+
+/* ---------- Rótulos desenhados em CSS ---------- */
+.rotulo { position: absolute; z-index: 2; right: -1rem; bottom: 8%; width: clamp(10.5rem, 54%, 14rem); rotate: -2deg; filter: drop-shadow(0 10px 12px rgb(31 40 30 / 0.35)); }
+.rotulo-miolo { position: relative; display: grid; justify-items: center; align-content: center; gap: 0.4rem; min-height: 6.75rem; padding: 1.1rem 1.25rem; text-align: center; background: var(--papel), var(--creme-claro); }
+.rotulo-topo { position: relative; z-index: 1; font: 600 0.8rem / 1.2 var(--rotulo); letter-spacing: 0.26em; }
+.rotulo-nome { position: relative; z-index: 1; font: 500 1.25rem / 1.12 var(--titulo); text-wrap: balance; }
+.rotulo-losango { position: relative; z-index: 1; width: 7px; height: 7px; rotate: 45deg; background: var(--ouro); }
+
+/* 1870: papel de botica, moldura fina dupla, letra de mão */
+.rotulo--oficina { rotate: -2.5deg; }
+.rotulo--oficina .rotulo-miolo { border: 1px solid var(--ouro); outline: 1px solid var(--ouro); outline-offset: -6px; }
+.rotulo--oficina .rotulo-topo { color: var(--vinho); }
+.rotulo--oficina .rotulo-nome { font-style: italic; color: var(--verde); }
+
+/* 1900: cartucho de lata litografada, verde com filete dourado */
+.rotulo--litografia { rotate: 1.5deg; }
+.rotulo--litografia .rotulo-miolo { min-height: 7.5rem; padding-inline: 1.75rem; border-radius: 999px; border: 2px solid var(--ouro); outline: 1px solid var(--ouro); outline-offset: -7px; color: var(--creme); background: radial-gradient(ellipse at 50% 25%, #2f6c52, var(--verde) 70%); }
+.rotulo--litografia .rotulo-topo { color: var(--creme); font-size: 0.72rem; }
+
+/* 1930: art déco, cantos chanfrados, linhas retas e versalete aberto */
+.rotulo--deco { rotate: -1deg; }
+.rotulo--deco .rotulo-miolo { background: var(--ouro); clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px); }
+.rotulo--deco .rotulo-miolo::before { content: ''; position: absolute; inset: 3px; background: var(--papel), var(--creme-claro); clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px); }
+.rotulo--deco .rotulo-miolo::after { content: ''; position: absolute; z-index: 1; inset: 10px 18px auto; height: 5px; background: repeating-linear-gradient(90deg, var(--ouro) 0 1px, transparent 1px 5px); }
+.rotulo--deco .rotulo-topo { margin-top: 0.75rem; color: var(--vinho); }
+.rotulo--deco .rotulo-nome { font: 600 1.1rem / 1.25 var(--rotulo); letter-spacing: 0.24em; color: var(--verde); }
+.rotulo--deco .rotulo-losango { width: 3.5rem; height: 5px; rotate: 0deg; background: none; border-block: 1px solid var(--ouro); }
+
+/* 1960: faixa de cor chapada, círculo, letra limpa */
+.rotulo--moderno { rotate: 2deg; }
+.rotulo--moderno .rotulo-miolo { justify-items: start; text-align: left; padding-left: 1.5rem; border-left: 1.1rem solid var(--vinho); border-bottom: 5px solid var(--verde); border-radius: 2px; }
+.rotulo--moderno .rotulo-topo { color: var(--vinho); letter-spacing: 0.2em; }
+.rotulo--moderno .rotulo-nome { font-size: 1.55rem; color: var(--verde); }
+.rotulo--moderno .rotulo-losango { width: 0.9rem; height: 0.9rem; border-radius: 50%; rotate: 0deg; background: var(--verde); position: absolute; top: 0.9rem; right: 0.9rem; }
+
+/* hoje: discreto, filete único e versalete espaçado */
+.rotulo--atual { rotate: -1.5deg; }
+.rotulo--atual .rotulo-miolo { background: color-mix(in srgb, #fff 55%, var(--creme)); border-block: 1px solid var(--verde); }
+.rotulo--atual .rotulo-topo { color: var(--verde); }
+.rotulo--atual .rotulo-nome { font: 600 1.2rem / 1.25 var(--rotulo); letter-spacing: 0.22em; color: var(--verde); }
+.rotulo--atual .rotulo-losango { width: 5px; height: 5px; }
+
+/* ---------- Fechamento ---------- */
+.fechamento { position: relative; isolation: isolate; overflow: hidden; margin-top: 3rem; padding: clamp(4.5rem, 12vw, 9rem) var(--margem); background: var(--verde); color: var(--creme); text-align: center; border-block: 5px double var(--ouro); }
+.fechamento-azulejo { position: absolute; inset: 0; z-index: -1; background: var(--azulejo-claro) 0 0 / 80px 80px; opacity: 0.16; mask-image: radial-gradient(ellipse 55% 60% at 50% 50%, transparent 30%, #000 100%); }
+.fechamento-caixa { display: grid; justify-items: center; gap: 1.5rem; max-width: 44rem; margin-inline: auto; }
+.fechamento h2 { font: 500 clamp(2rem, 1.2rem + 3.6vw, 3.75rem) / 1.1 var(--titulo); text-wrap: balance; }
+.fechamento p:not(.rotulo-sc):not(.ornamento) { font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem); font-style: italic; max-width: 34rem; }
+.fechamento-logo { width: 15rem; height: auto; margin-top: 0.75rem; }
+
+/* ---------- Rodapé ---------- */
+footer { display: grid; justify-items: center; gap: 0.5rem; padding: 2rem var(--margem) 2.5rem; background: var(--verde-fundo); color: var(--creme); text-align: center; font-size: 1rem; }
+footer :focus-visible { outline-color: var(--creme); }
+
+/* ---------- Modo animado ---------- */
+.animado [data-entra] { opacity: 0; transform: translateY(18px); }
+.animado .rolar i { animation: descer 2.2s ease-in-out infinite; }
+@keyframes descer { 0%, 100% { transform: scaleY(0.25); opacity: 0.5; } 50% { transform: scaleY(1); opacity: 1; } }
+
+/* desktop: palco pinado, o trilho anda para o lado */
+@media (min-width: 901px) {
+  .animado .linha { padding: 0; }
+  .animado .linha-palco { position: relative; height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; background: radial-gradient(ellipse at 50% 0, rgb(255 255 255 / 0.4), transparent 70%); }
+  .animado .linha-cabeca { grid-template-columns: 1fr auto; align-items: center; justify-items: stretch; padding-block: 1.25rem 0.5rem; }
+  .animado .linha-titulo { justify-items: start; text-align: left; }
+  .animado .linha-titulo .ornamento { display: none; }
+  .animado .dica { display: block; }
+  .animado .regua { width: min(44rem, 52vw); }
+  .animado .pista { position: relative; min-height: 0; overflow: hidden; }
+  .animado .trilho { display: flex; gap: 0; height: 100%; width: max-content; margin: 0; will-change: transform; }
+  .animado .painel { flex: none; width: 100vw; height: 100%; max-width: none; margin: 0; padding: 0.75rem var(--margem) 5.5rem; grid-template-rows: minmax(0, 1fr); grid-template-columns: auto minmax(0, 28rem); justify-content: center; column-gap: clamp(3rem, 7vw, 7rem); }
+  .animado .painel:nth-child(n) { grid-template-areas: 'foto texto'; }
+  .animado .painel-foto { height: min(100%, 42rem); width: auto; aspect-ratio: 2 / 3; justify-self: start; }
+  .animado .painel:nth-child(even) .painel-foto { justify-self: start; }
+  .animado .painel-foto img { height: 100%; object-fit: cover; }
+  .animado .rotulo { right: -2.75rem; }
+  .animado .painel-texto { justify-self: start; }
+  .animado .rodape-azulejo { display: block; position: absolute; inset: auto 0 0; height: 3.5rem; background: var(--azulejo) calc(var(--p, 0) * -640px) 0 / 56px 56px; border-top: 5px double var(--ouro); box-shadow: 0 -10px 18px -12px rgb(31 40 30 / 0.35); }
+}
+
+/* celular e janela estreita: rolagem horizontal nativa com snap */
+@media (max-width: 900px) {
+  .animado .trilho { display: flex; gap: 1rem; margin-top: 1.5rem; padding: 1rem var(--margem) 2rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--margem); scrollbar-width: none; contain: paint; }
+  .animado .trilho::-webkit-scrollbar { display: none; }
+  .animado .painel { flex: 0 0 min(86vw, 24rem); scroll-snap-align: center; scroll-snap-stop: always; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'foto' 'texto'; align-content: start; row-gap: 1.5rem; padding: 0; margin: 0; }
+  .animado .painel:nth-child(n) { grid-template-areas: 'foto' 'texto'; }
+  .animado .painel-foto img { aspect-ratio: 4 / 5; object-fit: cover; }
+}
+@media (max-width: 900px) {
+  .painel, .painel:nth-child(even) { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'foto' 'texto'; row-gap: 2rem; }
+  .painel-foto, .painel:nth-child(even) .painel-foto { justify-self: center; width: min(100%, 24rem); }
+  .painel-texto { justify-self: center; }
+  .rotulo { right: -0.5rem; bottom: 6%; width: clamp(9.5rem, 52%, 12rem); }
+  .rotulo-nome { font-size: 1.1rem; }
+  .ano { font-size: clamp(3.5rem, 3rem + 6vw, 5rem); }
+  .animado .trilho:focus-visible { outline-offset: -3px; }
+}
+@media (max-width: 480px) {
+  body { font-size: 1.0625rem; }
+  .regua-ano { letter-spacing: 0.06em; }
+}
+
+/* ---------- Preloader: só existe no modo animado ---------- */
+.preloader { display: none; }
+.animado .preloader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; color: var(--verde); touch-action: none; }
+.animado.carregando { overflow: hidden; }
+.preloader-metade { position: absolute; inset-inline: 0; height: calc(50% + 1px); background: var(--papel), var(--creme); will-change: transform; }
+.preloader-metade--topo { top: 0; }
+.preloader-metade--base { bottom: 0; }
+.preloader-rotulo { position: relative; width: min(72vw, 19rem, 62svh * 5 / 7); aspect-ratio: 5 / 7; display: grid; place-items: center; }
+.preloader-rotulo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--ouro); }
+.preloader-rotulo svg [data-traco] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.preloader-miolo { position: relative; display: grid; justify-items: center; gap: 0.5rem; text-align: center; }
+.preloader-topo { font-size: 0.95rem; }
+.preloader-ano { min-width: 4ch; font: 600 clamp(3.25rem, 2.5rem + 4vw, 4.75rem) / 1 var(--rotulo); letter-spacing: 0.04em; font-variant-numeric: lining-nums tabular-nums; color: var(--verde); }
+.preloader-texto { font-style: italic; font-size: 1rem; }

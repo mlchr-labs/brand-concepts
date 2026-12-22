@@ -1,0 +1,26 @@
+---
+// Só aparece no modo animado (ver .animado .preloader no CSS). O texto de leitor de tela
+// fica fora do aria-hidden; o desenho e o contador de anos são decorativos.
+---
+<div class="preloader" id="preloader" role="status">
+  <span class="so-leitor">Carregando</span>
+  <div class="preloader-metade preloader-metade--topo" aria-hidden="true"></div>
+  <div class="preloader-metade preloader-metade--base" aria-hidden="true"></div>
+  <div class="preloader-rotulo" aria-hidden="true">
+    <svg viewBox="0 0 300 420" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" focusable="false">
+      <path data-traco data-de="0" data-ate="0.55" pathLength="1" d="M22 2H278A20 20 0 0 0 298 22V398A20 20 0 0 0 278 418H22A20 20 0 0 0 2 398V22A20 20 0 0 0 22 2Z" />
+      <path data-traco data-de="0.25" data-ate="0.8" pathLength="1" d="M24 12H276A12 12 0 0 0 288 24V396A12 12 0 0 0 276 408H24A12 12 0 0 0 12 396V24A12 12 0 0 0 24 12Z" />
+      <path data-traco data-de="0.5" data-ate="0.85" pathLength="1" d="M60 62H124" />
+      <path data-traco data-de="0.5" data-ate="0.85" pathLength="1" d="M240 62H176" />
+      <path data-traco data-de="0.5" data-ate="0.85" pathLength="1" d="M60 358H124" />
+      <path data-traco data-de="0.5" data-ate="0.85" pathLength="1" d="M240 358H176" />
+      <path data-traco data-de="0.7" data-ate="1" pathLength="1" transform="translate(138 50)" d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" />
+      <path data-traco data-de="0.7" data-ate="1" pathLength="1" transform="translate(138 346)" d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" />
+    </svg>
+    <div class="preloader-miolo">
+      <span class="preloader-topo rotulo-sc">Botica</span>
+      <span class="preloader-ano" data-ano>1870</span>
+      <span class="preloader-texto">Abrindo a botica</span>
+    </div>
+  </div>
+</div>

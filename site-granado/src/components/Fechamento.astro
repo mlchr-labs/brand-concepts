@@ -1,0 +1,14 @@
+---
+import Ornamento from './Ornamento.astro';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-granado-creme.png';
+---
+<section class="fechamento" aria-labelledby="fechamento-titulo">
+  <div class="fechamento-azulejo" aria-hidden="true"></div>
+  <div class="fechamento-caixa">
+    <Ornamento class="ornamento--grande" />
+    <h2 id="fechamento-titulo">Um cuidado que atravessa gerações</h2>
+    <p>Desde 1870, cada rótulo carrega o capricho de uma botica brasileira, e o perfume que sai de cada frasco costuma ficar na memória por muito tempo.</p>
+    <Image class="fechamento-logo" src={logo} alt="Granado Pharmácias, desde 1870" widths={[300, 600]} sizes="240px" format="webp" quality={90} />
+  </div>
+</section>

@@ -1,0 +1,14 @@
+---
+import type { EstiloRotulo } from '../dados';
+
+interface Props { estilo: EstiloRotulo; produto: string; detalhe: string }
+const { estilo, produto, detalhe } = Astro.props;
+---
+<!-- Rótulo ilustrativo desenhado em CSS. O texto também está na legenda do painel, por isso fica escondido de leitores de tela. -->
+<div class={`rotulo rotulo--${estilo}`} aria-hidden="true">
+  <span class="rotulo-miolo">
+    <span class="rotulo-topo">{detalhe}</span>
+    <span class="rotulo-nome">{produto}</span>
+    <span class="rotulo-losango"></span>
+  </span>
+</div>

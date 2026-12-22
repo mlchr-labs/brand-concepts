@@ -1,0 +1,57 @@
+---
+import '@fontsource/playfair-display/latin-500.css';
+import '@fontsource/playfair-display/latin-500-italic.css';
+import '@fontsource/cormorant-sc/latin-600.css';
+import '@fontsource/eb-garamond/latin-400.css';
+import '@fontsource/eb-garamond/latin-400-italic.css';
+import '../styles/global.css';
+import Abertura from '../components/Abertura.astro';
+import Linha from '../components/Linha.astro';
+import Fechamento from '../components/Fechamento.astro';
+import Preloader from '../components/Preloader.astro';
+import { getImage } from 'astro:assets';
+import botica from '../assets/abertura-botica.png';
+import logo from '../assets/logo-granado-verde.png';
+
+// Mesmos widths, formato e qualidade do <Picture> da abertura, para o preload casar com o que a página pede.
+const fundo = await getImage({ src: botica, widths: [800, 1280, 1920, 2560], format: 'avif', quality: 58 });
+const marca = await getImage({ src: logo, widths: [400, 800], format: 'webp', quality: 90 });
+
+const descricao = 'Projeto conceitual que revisita rótulos e embalagens de botica desde 1870, com o perfume e a delicadeza de cada época.';
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Granado · Botica desde 1870</title>
+    <meta name="description" content={descricao} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#F3EAD8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" type="image/avif" href={fundo.srcSet.values[1]!.url} imagesrcset={fundo.srcSet.attribute} imagesizes="100vw" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href={marca.srcSet.values[0]!.url} imagesrcset={marca.srcSet.attribute} imagesizes="(max-width: 600px) 60vw, 380px" />
+    <script is:inline>
+      // Só liga o modo animado quando há JS e a pessoa aceita movimento.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const raiz = document.documentElement;
+        raiz.classList.add('animado', 'carregando');
+        // se o script principal não chegar, fica a versão estática
+        setTimeout(() => { if (!raiz.classList.contains('iniciado')) raiz.classList.remove('animado', 'carregando'); }, 12000);
+      }
+    </script>
+  </head>
+  <body>
+    <Preloader />
+    <main>
+      <Abertura />
+      <Linha />
+      <Fechamento />
+    </main>
+    <footer>
+      <p>Projeto conceitual, sem vínculo com a Granado. Imagens geradas por IA.</p>
+      <a href="https://www.granado.com.br" target="_blank" rel="noopener noreferrer">Site oficial da Granado</a>
+    </footer>
+    <script src="../scripts/pagina.ts"></script>
+  </body>
+</html>

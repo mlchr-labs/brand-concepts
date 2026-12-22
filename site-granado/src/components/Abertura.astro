@@ -1,0 +1,27 @@
+---
+import Foto from './Foto.astro';
+import Ornamento from './Ornamento.astro';
+import botica from '../assets/abertura-botica.png';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-granado-verde.png';
+---
+<header class="abertura" id="abertura">
+  <div class="abertura-fundo">
+    <Foto
+      src={botica} prioridade larguras={[800, 1280, 1920, 2560]} sizes="100vw"
+      alt="Interior de uma botica antiga, com armários de madeira escura cheios de frascos, uma escada de biblioteca, balança de latão, vaso de flores brancas e piso de mosaico floral."
+    />
+  </div>
+  <div class="abertura-veu" aria-hidden="true"></div>
+  <div class="abertura-moldura" aria-hidden="true"></div>
+  <div class="abertura-texto">
+    <Image class="abertura-logo" src={logo} alt="Granado Pharmácias, desde 1870" widths={[400, 800]} sizes="(max-width: 600px) 60vw, 380px" format="webp" quality={90} loading="eager" data-entra />
+    <Ornamento class="ornamento--grande" />
+    <h1 data-entra>Embalagens com cheiro <em>de lembrança</em></h1>
+    <p class="abertura-frase" data-entra>Frascos e latas desenhados com o capricho de uma botica do Rio de Janeiro. Uma viagem delicada por cinco épocas de beleza e cuidado, começando em 1870.</p>
+  </div>
+  <a class="rolar" href="#linha" data-entra>
+    <span>Role para começar a viagem</span>
+    <i aria-hidden="true"></i>
+  </a>
+</header>
