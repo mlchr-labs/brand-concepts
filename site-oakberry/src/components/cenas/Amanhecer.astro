@@ -1,0 +1,17 @@
+---
+import Cena from '../Cena.astro';
+import Foto from '../Foto.astro';
+import { cenas } from '../../dados';
+import fundo from '../../assets/amanhecer-fundo.png';
+import pessoa from '../../assets/amanhecer-pessoa.png';
+---
+<Cena cena={cenas.amanhecer}>
+  <Fragment slot="fundo">
+    <Foto src={fundo} alt="" larguras={[828, 1440, 2160]} sizes="(max-aspect-ratio: 16/9) 200svh, 115vw" class="fundo" />
+    <div class="sol"></div>
+    <div class="camada madrugada"></div>
+  </Fragment>
+  <div class="pessoa-area">
+    <Foto src={pessoa} alt="Surfista de coque e roupa de borracha preta sorri e oferece um copo de açaí Oakberry na praia, ao nascer do sol." larguras={[420, 720, 1080, 1440]} sizes="(max-width: 700px) 110vw, 66svh" class="pessoa" />
+  </div>
+</Cena>

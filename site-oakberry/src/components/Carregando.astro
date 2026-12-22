@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-creme.png';
+
+// mesma imagem do topo: um único download
+const imagem = { src: logo, height: 264, format: 'webp', quality: 90, loading: 'eager', fetchpriority: 'high' } as const;
+---
+<div class="carregando" role="status" aria-label="Carregando">
+  <div class="arara">
+    <Image {...imagem} alt="" class="vazia" />
+    <Image {...imagem} alt="" class="cheia" />
+  </div>
+</div>
+<style is:global>
+  .carregando { display: none; }
+  .animado .carregando {
+    display: grid; place-items: center; position: fixed; inset: 0; z-index: 20;
+    background: radial-gradient(60vmax 50vmax at 50% 55%, #4a1240, #1d0822); transition: opacity 0.6s, visibility 0.6s;
+  }
+  .animado.pronto .carregando { opacity: 0; visibility: hidden; pointer-events: none; }
+  .arara { position: relative; height: clamp(8rem, 24svh, 13rem); }
+  .arara img { height: 100%; width: auto; }
+  .arara .vazia { opacity: 0.16; }
+  .arara .cheia { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); animation: encher 8s cubic-bezier(0.1, 0.7, 0.2, 1) both; }
+  @keyframes encher { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(10% 0 0 0); } }
+
+  /* enquanto carrega: nada rola e nenhuma peça da abertura aparece fora de hora */
+  .animado:not(.pronto) { overflow: hidden; }
+  .animado:not(.pronto) .atras, .animado:not(.pronto) .primeiro-plano { display: none !important; }
+  .animado:not(.pronto) #abertura .titulo span { animation: none; opacity: 0; }
+</style>

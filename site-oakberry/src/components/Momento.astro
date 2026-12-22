@@ -1,0 +1,22 @@
+---
+import type { Cena } from '../dados';
+
+interface Props { cena: Cena }
+const { periodo, hora, sol } = Astro.props.cena;
+
+// o sol nasce à esquerda e se põe à direita do arco
+const RAIO = 22;
+const angulo = Math.PI * (1 - (sol ?? 0.5));
+const x = 26 + RAIO * Math.cos(angulo);
+const y = 28 - RAIO * Math.sin(angulo);
+---
+<p class="momento">
+  <svg viewBox="0 0 52 34" width="52" height="34" fill="none" aria-hidden="true">
+    <path d="M4 28a22 22 0 0 1 44 0" stroke="currentColor" stroke-opacity="0.45" stroke-dasharray="1.5 3" stroke-linecap="round" />
+    <path d="M0 28.5h52" stroke="currentColor" stroke-opacity="0.45" />
+    {sol === undefined
+      ? <path d="M30 11.5A7 7 0 1 1 23.5 1.5a5.6 5.6 0 0 0 6.5 10Z" fill="currentColor" />
+      : <circle cx={x} cy={y} r="4.5" fill="#f5b335" />}
+  </svg>
+  <span>{periodo}, <time datetime={hora}>{hora}</time></span>
+</p>

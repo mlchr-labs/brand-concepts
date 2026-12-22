@@ -1,0 +1,61 @@
+---
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-creme.png';
+import Carregando from '../components/Carregando.astro';
+import Abertura from '../components/cenas/Abertura.astro';
+import Amanhecer from '../components/cenas/Amanhecer.astro';
+import Manha from '../components/cenas/Manha.astro';
+import Tarde from '../components/cenas/Tarde.astro';
+import PorDoSol from '../components/cenas/PorDoSol.astro';
+import Noite from '../components/cenas/Noite.astro';
+import { rolagemTotal } from '../dados';
+
+const descricao = 'Projeto conceitual que acompanha um dia ensolarado com açaí Oakberry na mão, entre mar, treino, passeio e amigos.';
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Seu dia com Oakberry · Projeto conceitual</title>
+    <meta name="description" content={descricao} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#2a1030" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <script is:inline>
+      // Só liga o modo animado quando há JS e a pessoa aceita movimento.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const raiz = document.documentElement;
+        raiz.classList.add('animado');
+        // se o script principal não chegar, fica a versão estática em vez de um carregamento eterno
+        setTimeout(() => { if (!raiz.classList.contains('iniciado')) raiz.classList.remove('animado'); }, 12000);
+      }
+    </script>
+  </head>
+  <body>
+    <Carregando />
+    <Image class="logo" src={logo} alt="Oakberry" height={264} format="webp" quality={90} loading="eager" />
+    <main id="dia" style={`--rolagem:${rolagemTotal}`}>
+      <div class="palco">
+        <Abertura />
+        <Amanhecer />
+        <Manha />
+        <Tarde />
+        <PorDoSol />
+        <Noite />
+      </div>
+    </main>
+    <button class="proxima" type="button" aria-label="Ir para a próxima cena">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5.5 12.5 12 19l6.5-6.5" /></svg>
+    </button>
+    <footer>
+      <p>Este é um projeto conceitual, sem vínculo com a Oakberry. As imagens de pessoas foram geradas por IA.</p>
+      <a href="https://www.instagram.com/oakberry/" target="_blank" rel="noopener noreferrer">Instagram da Oakberry</a>
+    </footer>
+    <script src="../scripts/dia.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+---
+import Momento from './Momento.astro';
+import type { Cena } from '../dados';
+
+interface Props { cena: Cena; nivel?: 'h1' | 'h2' }
+const { cena, nivel: Titulo = 'h2' } = Astro.props;
+---
+<section
+  class="cena"
+  id={cena.id}
+  aria-labelledby={`titulo-${cena.id}`}
+  style={`--veu:${cena.veu};--base:${cena.base};--tam:${cena.tamanho[0]}vw;--tam-cel:${cena.tamanho[1]}vw`}
+>
+  <div class="camada fundo-area"><slot name="fundo" /></div>
+  <div class="camada sombra-titulo"></div>
+  <div class="titulo-area">
+    <Titulo class="titulo" id={`titulo-${cena.id}`}><span>{cena.titulo}</span></Titulo>
+  </div>
+  <slot />
+  <div class="camada base"></div>
+  <div class="texto">
+    {cena.periodo && <Momento cena={cena} />}
+    <p class="frase">{cena.frase}</p>
+    <slot name="extra" />
+  </div>
+  <div class="camada veu" aria-hidden="true"></div>
+</section>
