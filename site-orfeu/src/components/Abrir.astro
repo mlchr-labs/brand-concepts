@@ -1,0 +1,27 @@
+---
+import Foto from './Foto.astro';
+import { notas } from '../dados';
+import graos from '../assets/mov-4-graos.png';
+---
+<section class="passo claro" id="abrir" aria-labelledby="t-abrir" tabindex="-1" data-passo-secao>
+  <div class="miolo">
+    <div class="abrir-topo">
+      <div class="entra">
+        <div class="passo-cab"><span class="numeral" aria-hidden="true">1</span><p class="rotulo">Passo 1 de 6</p></div>
+        <h2 id="t-abrir">O aroma chega <em>antes do primeiro gole</em></h2>
+      </div>
+      <div class="entra">
+        <p class="texto">O Orfeu Clássico em Grãos é um café 100% Arábica, de categoria especial. Tem perfil equilibrado, finalização persistente e prazerosa.</p>
+        <ul class="aromas" aria-label="Notas sensoriais">
+          {notas.map((n) => <li data-aroma>{n}</li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="moldura larga" data-foto>
+      <Foto
+        src={graos} larguras={[640, 1024, 1600, 2200]} sizes="(min-width: 1360px) 1240px, calc(100vw - 40px)"
+        alt="Grãos de café torrados sobre saco de juta, com folha verde e luz quente ao fundo"
+      />
+    </div>
+  </div>
+</section>

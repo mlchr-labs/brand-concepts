@@ -1,0 +1,50 @@
+---
+import Foto from './Foto.astro';
+import Icone from './Icone.astro';
+import { ficha } from '../dados';
+import xicara from '../assets/mov-5-xicara.png';
+
+const linhas = [
+  { nome: 'Torra', icone: 'torra', dado: ficha.torra },
+  { nome: 'Intensidade', icone: 'intensidade', dado: ficha.intensidade },
+  { nome: 'Acidez', icone: 'acidez', dado: ficha.acidez },
+  { nome: 'Doçura', icone: 'docura', dado: ficha.docura },
+] as const;
+---
+<section class="passo verde leques" id="provar" aria-labelledby="t-provar" tabindex="-1" data-passo-secao>
+  <div class="miolo provar-grade">
+    <div class="moldura alta xicara" data-foto>
+      <Foto
+        src={xicara} larguras={[640, 1024, 1600]} sizes="(min-width: 1360px) 580px, (min-width: 900px) 46vw, calc(100vw - 40px)"
+        alt="Xícara de cerâmica com café e vapor sobre mesa de madeira, folhagem e linho ao fundo, luz quente"
+      />
+    </div>
+    <div>
+      <div class="passo-cab entra"><span class="numeral" aria-hidden="true">5</span><p class="rotulo">Passo 5 de 6</p></div>
+      <h2 id="t-provar" class="entra">Sinta as notas <em>gole a gole</em></h2>
+      <p class="texto entra">Na xícara, o Orfeu Clássico se abre em notas de caramelo, chocolate, nozes, açúcar mascavo e frutadas. Na ficha abaixo está o perfil completo deste café.</p>
+      <div class="ficha-cartao entra" data-ficha>
+        <dl class="ficha" aria-label="Ficha de prova do Orfeu Clássico em Grãos">
+          {linhas.map((l) => (
+            <div>
+              <Icone nome={l.icone} />
+              <dt>{l.nome}</dt>
+              <dd>
+                <span class="valor">{l.dado.valor}</span>
+                <span class="escala" style={`--n:${l.dado.total}`} aria-hidden="true">
+                  {Array.from({ length: l.dado.total }, (_, i) => (
+                    <i class:list={{ on: i < l.dado.atual - 1, at: i === l.dado.atual - 1 }}></i>
+                  ))}
+                </span>
+                {'extremos' in l.dado && (
+                  <span class="escala-rot" aria-hidden="true"><span>{l.dado.extremos[0]}</span><span>{l.dado.extremos[1]}</span></span>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p class="ficha-pe">Perfil equilibrado, finalização persistente e prazerosa.</p>
+      </div>
+    </div>
+  </div>
+</section>

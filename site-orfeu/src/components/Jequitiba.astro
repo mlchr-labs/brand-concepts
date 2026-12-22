@@ -1,0 +1,20 @@
+---
+import Foto from './Foto.astro';
+import cafezal from '../assets/mov-1-cafezal.png';
+---
+<section class="respiro nogueira jequitiba" aria-labelledby="t-jequitiba">
+  <div class="miolo jequitiba-grade">
+    <div>
+      <p class="rotulo entra">A marca</p>
+      <h2 id="t-jequitiba" class="entra" style="margin-top: 12px">Inspirada em um <em>Jequitibá milenar</em></h2>
+      <blockquote class="entra">Orfeu nasceu do amor à natureza e da busca pelo bom, belo e verdadeiro.</blockquote>
+      <p class="texto entra">Buscamos a perfeição da semente à xícara, porque sabemos que o cuidado com cada detalhe faz a diferença na qualidade de seu café. Inspirados pela figura de um Jequitibá milenar que vive em uma de nossas fazendas, nossos profissionais cultivam o café brasileiro mais premiado do mundo com a dedicação dos apaixonados.</p>
+    </div>
+    <div class="moldura larga" data-foto>
+      <Foto
+        src={cafezal} larguras={[640, 1024, 1600]} sizes="(min-width: 1360px) 580px, (min-width: 900px) 46vw, calc(100vw - 40px)"
+        alt="Cafezal em morros com luz dourada do fim da tarde, neblina nos vales e cerejas maduras em primeiro plano"
+      />
+    </div>
+  </div>
+</section>

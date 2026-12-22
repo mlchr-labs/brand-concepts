@@ -1,0 +1,30 @@
+---
+/**
+ * Preloader do modo animado: uma xícara em traço que enche com o carregamento real e solta vapor no fim.
+ * Fica escondido por padrão; só aparece com `.animado` (ver global.css).
+ * Para leitor de tela vai só "Carregando"; o desenho é decorativo.
+ */
+const onda = 'M-60 0 Q-45 -5 -30 0 T0 0 T30 0 T60 0 T90 0 T120 0 T150 0 V80 H-60 Z';
+---
+<div class="preloader" data-preloader>
+  <p class="sr" role="status" data-pre-aviso>Carregando</p>
+  <div class="pre-conteudo" aria-hidden="true">
+    <svg class="pre-xicara" viewBox="0 0 200 170" focusable="false">
+      <defs>
+        <clipPath id="pre-dentro"><path d="M42 66H150V88C150 120 128 140 96 140C64 140 42 120 42 88Z" /></clipPath>
+      </defs>
+      <g clip-path="url(#pre-dentro)">
+        <g data-pre-nivel transform="translate(0 140)">
+          <g transform="translate(60 0)"><path class="pre-cafe pre-onda" d={onda} /></g>
+        </g>
+      </g>
+      <path class="pre-vapor" data-pre-vapor d="M72 52c-7-8 7-14 0-24" />
+      <path class="pre-vapor" data-pre-vapor d="M96 54c-8-10 8-18 0-30" />
+      <path class="pre-vapor" data-pre-vapor d="M120 52c-7-8 7-14 0-24" />
+      <path class="pre-traco" d="M42 66H150V88C150 120 128 140 96 140C64 140 42 120 42 88Z" />
+      <path class="pre-traco" d="M150 74H158C176 74 176 106 156 106H146" />
+      <path class="pre-traco" d="M24 150C56 160 136 160 168 150" />
+    </svg>
+    <p class="pre-texto">Passando um café fresquinho</p>
+  </div>
+</div>

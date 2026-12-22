@@ -1,0 +1,15 @@
+---
+import Icone from './Icone.astro';
+import { urlMarca } from '../dados';
+---
+<section class="fecho verde leques" aria-labelledby="t-fecho">
+  <div class="miolo">
+    <h2 id="t-fecho" class="entra">Outros cafés esperando <em>pela sua xícara</em></h2>
+    <p class="texto entra">Conheça a marca e descubra os outros cafés da linha no site oficial do Café Orfeu.</p>
+    <a class="botao entra" href={urlMarca} target="_blank" rel="noopener noreferrer">
+      Conhecer o Café Orfeu
+      <span class="sr">(abre em uma nova aba)</span>
+      <Icone nome="externo" />
+    </a>
+  </div>
+</section>

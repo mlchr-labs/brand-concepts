@@ -1,0 +1,27 @@
+---
+import Foto from './Foto.astro';
+import { harmonizacao } from '../dados';
+import harmoniza from '../assets/harmonizacao.png';
+import pacote from '../assets/pacote-recortado.webp';
+---
+<section class="passo claro" id="acompanhar" aria-labelledby="t-acompanhar" tabindex="-1" data-passo-secao>
+  <div class="miolo acompanhar-grade">
+    <div>
+      <div class="passo-cab entra"><span class="numeral" aria-hidden="true">6</span><p class="rotulo">Passo 6 de 6</p></div>
+      <h2 id="t-acompanhar" class="entra">Boas companhias <em>para a xícara</em></h2>
+      <p class="texto entra">Para elevar sua experiência sensorial, sugerimos acompanhar este café com:</p>
+      <ul class="sugestoes">
+        {harmonizacao.map((h) => <li data-sugestao>{h}</li>)}
+      </ul>
+    </div>
+    <div class="moldura alta-2" data-foto>
+      <Foto
+        src={harmoniza} larguras={[480, 720, 1080, 1440]} sizes="(min-width: 1360px) 540px, (min-width: 900px) 44vw, calc(100vw - 40px)"
+        alt="Prato de cerâmica com bolo seco frutado, mil folhas e petit fours, e uma xícara de café ao lado, sobre linho bege"
+      />
+    </div>
+  </div>
+  <div class="assinatura" aria-hidden="true">
+    <Foto src={pacote} alt="" larguras={[160, 240]} sizes="64px" qualidade={70} />
+  </div>
+</section>

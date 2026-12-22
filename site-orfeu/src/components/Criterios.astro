@@ -1,0 +1,25 @@
+---
+import Foto from './Foto.astro';
+import { criterios } from '../dados';
+import terreiro from '../assets/mov-2-terreiro.png';
+---
+<section class="respiro verde leques criterios" aria-labelledby="t-criterios">
+  <div class="miolo">
+    <h2 id="t-criterios" class="entra">O que torna um café <em>especial</em></h2>
+    <div class="moldura faixa-foto" data-foto>
+      <Foto
+        src={terreiro} larguras={[640, 1024, 1600, 2200]} sizes="(min-width: 1360px) 1240px, calc(100vw - 40px)"
+        alt="Terreiro de secagem com grãos de café ao sol e um rodo desenhando linhas na terra de grãos"
+      />
+    </div>
+    <p class="texto entra" style="margin-bottom: 24px">Para ser considerado café especial, a mais alta categoria de qualidade entre os cafés, é necessário:</p>
+    <ul class="crit-grade">
+      <li data-crit>{criterios[0]}</li>
+      <li data-crit>{criterios[1]}</li>
+      <li class="quente" data-crit><strong>Acima de 80 pontos</strong>na análise sensorial.</li>
+      <li data-crit>{criterios[2]}</li>
+      <li data-crit>{criterios[3]}</li>
+      <li data-crit>{criterios[4]}</li>
+    </ul>
+  </div>
+</section>

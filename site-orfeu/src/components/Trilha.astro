@@ -1,0 +1,16 @@
+---
+import { passos } from '../dados';
+---
+<nav class="trilha" aria-label="Passos do preparo" data-trilha>
+  <ol>
+    {passos.map((p) => (
+      <li>
+        <a href={`#${p.id}`} data-passo={p.id}>
+          <span aria-hidden="true">{p.n}</span>
+          <span class="sr">Passo {p.n}: {p.nome}</span>
+          <span class="nome" aria-hidden="true">{p.nome}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>

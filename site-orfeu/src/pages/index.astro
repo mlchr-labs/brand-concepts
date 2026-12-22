@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Preloader from '../components/Preloader.astro';
+import Topo from '../components/Topo.astro';
+import Trilha from '../components/Trilha.astro';
+import Abrir from '../components/Abrir.astro';
+import Moer from '../components/Moer.astro';
+import Metodo from '../components/Metodo.astro';
+import Servir from '../components/Servir.astro';
+import Provar from '../components/Provar.astro';
+import Acompanhar from '../components/Acompanhar.astro';
+import Criterios from '../components/Criterios.astro';
+import Jequitiba from '../components/Jequitiba.astro';
+import Selos from '../components/Selos.astro';
+import Fecho from '../components/Fecho.astro';
+import Rodape from '../components/Rodape.astro';
+import { heroPacote } from '../hero';
+
+// preload da variante avif do topo, com o mesmo srcset/sizes do <picture>
+const preload = await getImage({
+  src: heroPacote.src, widths: [...heroPacote.larguras], format: 'avif', quality: heroPacote.qualidade,
+});
+
+const descricao = 'Projeto conceitual. Um guia sem pressa para levar o aroma do Orfeu Clássico em Grãos até a sua xícara, com a moagem certa para cada método e uma calculadora de café e água.';
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Orfeu Clássico em Grãos, um café especial preparado em casa · Projeto conceitual</title>
+    <meta name="description" content={descricao} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#1F3A2B" />
+    <link rel="preload" as="image" type="image/avif" href={preload.src} imagesrcset={preload.srcSet.attribute} imagesizes={heroPacote.sizes} fetchpriority="high" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      const raiz = document.documentElement;
+      raiz.classList.add('js');
+      // Só liga o modo animado quando há JS e a pessoa aceita movimento.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        raiz.classList.add('animado', 'carregando');
+        // se o script principal não chegar, fica a versão estática
+        setTimeout(() => { if (!raiz.classList.contains('iniciado')) raiz.classList.remove('animado', 'carregando'); }, 12000);
+      }
+    </script>
+  </head>
+  <body>
+    <Preloader />
+    <a class="pular" href="#abrir">Pular para o primeiro passo</a>
+    <main>
+      <Topo />
+      <Trilha />
+      <Abrir />
+      <Moer />
+      <Criterios />
+      <Metodo />
+      <Servir />
+      <Jequitiba />
+      <Provar />
+      <Selos />
+      <Acompanhar />
+      <Fecho />
+    </main>
+    <Rodape />
+    <script src="../scripts/pagina.ts"></script>
+  </body>
+</html>

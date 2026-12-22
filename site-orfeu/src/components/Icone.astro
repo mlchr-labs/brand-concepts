@@ -1,0 +1,33 @@
+---
+// Ícones próprios do Orfeu: traço único de 1,6, pontas arredondadas, cor herdada do texto.
+interface Props { nome: 'torra' | 'intensidade' | 'acidez' | 'docura' | 'moedor' | 'externo'; class?: string }
+const { nome, class: classe } = Astro.props;
+---
+<svg class:list={['ico', classe]} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+  {nome === 'torra' && (<>
+    <ellipse cx="16" cy="16" rx="9" ry="12" transform="rotate(25 16 16)" />
+    <path d="M12.5 5.6c4 3.2-2.5 6.8 1.5 10.4s-1 7.2 3 10.4" transform="rotate(25 16 16)" />
+  </>)}
+  {nome === 'intensidade' && (<>
+    <path d="M5 26h22" />
+    <path d="M8 26v-5M13 26v-9M18 26v-13M23 26V7" />
+  </>)}
+  {nome === 'acidez' && (<>
+    <path d="M16 4c5 6.5 8 10.4 8 14.5a8 8 0 0 1-16 0C8 14.4 11 10.5 16 4z" />
+    <path d="M12.5 19.5a3.8 3.8 0 0 0 3.5 3" />
+  </>)}
+  {nome === 'docura' && (<>
+    <path d="M16 4l10 5.5v11L16 26 6 20.5v-11z" />
+    <path d="M6 9.5l10 5.5 10-5.5M16 15v11" />
+  </>)}
+  {nome === 'moedor' && (<>
+    <path d="M8 17h16v9H8z" />
+    <path d="M10 17l-1.5-5h15L22 17" />
+    <path d="M16 12V6h6" />
+    <circle cx="23.5" cy="6" r="1.6" />
+    <path d="M13 22h6" />
+  </>)}
+  {nome === 'externo' && (<>
+    <path d="M8 24L24 8M11 8h13v13" />
+  </>)}
+</svg>

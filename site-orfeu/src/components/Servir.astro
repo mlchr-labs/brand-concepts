@@ -1,0 +1,21 @@
+---
+import Foto from './Foto.astro';
+import coado from '../assets/preparo-coado.png';
+---
+<section class="passo escuro servir" id="servir" aria-labelledby="t-servir" tabindex="-1" data-passo-secao>
+  <div class="vapor" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="miolo servir-grade">
+    <div>
+      <div class="passo-cab entra"><span class="numeral" aria-hidden="true">4</span><p class="rotulo">Passo 4 de 6</p></div>
+      <h2 id="t-servir" class="entra">Sirva devagar na <em>xícara preferida</em></h2>
+      <p class="texto entra">Pegue a xícara que mais combina com o seu momento e sirva sem pressa, sentindo o vapor quente subir.</p>
+      <p class="calmo entra">Vale provar o primeiro gole puro, antes de adoçar.</p>
+    </div>
+    <div class="moldura alta-2" data-foto>
+      <Foto
+        src={coado} larguras={[480, 720, 1080, 1440]} sizes="(min-width: 1360px) 600px, (min-width: 900px) 48vw, calc(100vw - 40px)"
+        alt="Mão servindo café de uma jarra de vidro com colarinho de madeira em uma xícara de cerâmica, com cookies e mesinha de madeira ao lado"
+      />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+---
+import Foto from './Foto.astro';
+import Icone from './Icone.astro';
+import moagem from '../assets/preparo-moagem.png';
+const niveis = [
+  { n: 1, nome: 'Fina', para: 'Espresso' },
+  { n: 2, nome: 'Média', para: 'Coado' },
+  { n: 3, nome: 'Grossa', para: 'Prensa francesa' },
+] as const;
+---
+<section class="passo claro-2" id="moer" aria-labelledby="t-moer" tabindex="-1" data-passo-secao>
+  <div class="miolo par">
+    <div class="moldura alta-2" data-foto>
+      <Foto
+        src={moagem} larguras={[480, 720, 1080, 1440]} sizes="(min-width: 1360px) 540px, (min-width: 900px) 44vw, calc(100vw - 40px)"
+        alt="Moedor manual de madeira e latão sobre bancada de nogueira, com grãos de café soltos e luz de janela"
+      />
+    </div>
+    <div>
+      <div class="passo-cab entra"><span class="numeral" aria-hidden="true">2</span><p class="rotulo">Passo 2 de 6</p></div>
+      <h2 id="t-moer" class="entra">Moa na hora e deixe <em>a casa perfumada</em></h2>
+      <p class="texto entra">O Orfeu Clássico chega até você em grãos inteiros. Para uma ótima experiência, tenha à mão um moedor, manual ou automático, e libere o aroma na hora de passar o café.</p>
+      <div class="aviso entra">
+        <Icone nome="moedor" />
+        <strong>Ajuste a granulometria</strong>
+        <p>Cada método de preparo pede o seu ponto de moagem.</p>
+      </div>
+      <ul class="moagens entra" aria-label="Moagem sugerida para cada método">
+        {niveis.map((m) => (
+          <li>
+            <span class="pontos" aria-hidden="true">
+              {[1, 2, 3].map((i) => <i class:list={{ on: i <= m.n }}></i>)}
+            </span>
+            <b>{m.nome}</b>
+            <span>{m.para}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="moagens-nota entra">Essas moagens são uma sugestão geral e não fazem parte da especificação do produto.</p>
+    </div>
+  </div>
+</section>

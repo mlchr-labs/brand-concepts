@@ -1,0 +1,27 @@
+---
+import bsca from '../assets/selos/BSCA.webp';
+import aroma from '../assets/selos/hq720.webp';
+import vulcanica from '../assets/selos/logo-vulcanica--_1.webp';
+import regenerativo from '../assets/selos/RA_Regenerative_Seal_Green-White_RGB.webp';
+import rainforest from '../assets/selos/Rainforest_Alliance.webp';
+import empresaB from '../assets/selos/Empresa-B-Certificada-Logo-Black-CMYK.webp';
+
+const selos = [
+  { img: bsca, alt: 'BSCA Cafés Especiais do Brasil' },
+  { img: aroma, alt: 'Aroma BSCA 2023' },
+  { img: vulcanica, alt: 'Cafés da Região Vulcânica' },
+  { img: regenerativo, alt: 'Rainforest Alliance Regenerative' },
+  { img: rainforest, alt: 'Rainforest Alliance People & Nature' },
+  { img: empresaB, alt: 'Empresa B Certificada' },
+];
+---
+<section class="selos" aria-labelledby="t-selos">
+  <div class="miolo selos-grade">
+    <h2 id="t-selos">Qualidade reconhecida e certificada</h2>
+    <ul>
+      {selos.map((s) => (
+        <li><img src={s.img.src} width={s.img.width} height={s.img.height} alt={s.alt} loading="lazy" decoding="async" /></li>
+      ))}
+    </ul>
+  </div>
+</section>

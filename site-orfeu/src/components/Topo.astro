@@ -1,0 +1,27 @@
+---
+import Foto from './Foto.astro';
+import { heroPacote } from '../hero';
+import { notas } from '../dados';
+---
+<header class="topo leques" id="topo">
+  <div class="miolo topo-grade">
+    <div class="topo-texto">
+      <h1 class="entra-topo">
+        <small>Orfeu Clássico em Grãos</small>
+        Café especial <em>na sua xícara</em>
+      </h1>
+      <p class="topo-sub entra-topo">Seis passos sem pressa para tirar o melhor de cada grão, com a moagem ideal para o seu método e a medida de café e água calculada para você.</p>
+      <p class="selo-linha entra-topo"><span>100% Arábica</span><span>Café especial</span></p>
+      <ul class="chips entra-topo" aria-label="Notas do café">
+        {notas.map((n) => <li>{n}</li>)}
+      </ul>
+    </div>
+    <div class="pacote entra-topo" data-pacote>
+      <Foto
+        src={heroPacote.src}
+        alt="Pacote do Café Orfeu Clássico em Grãos, verde profundo com padrão de leques e faixa cobre na base"
+        larguras={[...heroPacote.larguras]} sizes={heroPacote.sizes} qualidade={heroPacote.qualidade} prioridade
+      />
+    </div>
+  </div>
+</header>

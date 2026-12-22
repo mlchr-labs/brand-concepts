@@ -1,0 +1,66 @@
+---
+import Foto from './Foto.astro';
+import { metodos, ordemMetodos, metodoPadrao } from '../dados';
+import { calcular } from '../scripts/calculadora';
+import espresso from '../assets/preparo-espresso.png';
+
+// estado padrão já renderizado: vale com JS desligado
+const m = metodos[metodoPadrao];
+const r = calcular(metodoPadrao, m.padrao);
+---
+<section class="passo claro" id="metodo" aria-labelledby="t-metodo" tabindex="-1" data-passo-secao>
+  <div class="miolo par inverso">
+    <div>
+      <div class="passo-cab entra"><span class="numeral" aria-hidden="true">3</span><p class="rotulo">Passo 3 de 6</p></div>
+      <h2 id="t-metodo" class="entra">Encontre o preparo <em>do seu jeito</em></h2>
+      <p class="texto entra">Escolha entre coado, prensa francesa e espresso e ajuste a quantidade de água. A calculadora mostra quanto café usar e a moagem que deixa a sua xícara no ponto.</p>
+
+      <div class="calc entra" data-calc>
+        <form onsubmit="return false" aria-label="Calculadora de café">
+          <fieldset>
+            <legend>Método</legend>
+            <div class="abas">
+              {ordemMetodos.map((id) => (
+                <>
+                  <input type="radio" name="metodo" id={`m-${id}`} value={id} checked={id === metodoPadrao} />
+                  <label for={`m-${id}`}>{metodos[id].nome}</label>
+                </>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend id="lg-agua">Quantidade de água</legend>
+            <div class="agua">
+              <input type="range" id="agua" data-agua min={m.min} max={m.max} step={m.passo} value={m.padrao} aria-labelledby="lg-agua" />
+              <output for="agua" data-agua-saida>{m.padrao} ml</output>
+            </div>
+          </fieldset>
+        </form>
+        <div class="resultado">
+          <div class="grande" data-gramas aria-hidden="true">{`${r.min} a ${r.max} `}<em>g</em></div>
+          <p data-detalhe aria-hidden="true">de café para {r.ml} ml de água.</p>
+          <div class="moagem-linha" aria-hidden="true">
+            <span class="pontos">
+              {[1, 2, 3].map((i) => <i data-ponto class:list={{ on: i <= m.pontos }}></i>)}
+            </span>
+            <p data-moagem>Moagem sugerida: {r.moagem}.</p>
+          </div>
+          <p data-regra aria-hidden="true">{r.regra}</p>
+          <p class="sr" role="status" aria-live="polite" aria-atomic="true" data-anuncio>{`${m.nome}: ${r.min} a ${r.max} gramas de café para ${r.ml} ml de água. Moagem sugerida: ${r.moagem}.`}</p>
+        </div>
+        <dl class="regras">
+          <dt>Coado e prensa francesa</dt>
+          <dd>10 g a 12 g de café para cada 100 ml de água.</dd>
+          <dt>Espresso</dt>
+          <dd>8 g a 10 g de café para cada 40 ml de água, observando as instruções da máquina.</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="moldura alta-2" data-foto>
+      <Foto
+        src={espresso} larguras={[480, 720, 1080, 1440]} sizes="(min-width: 1360px) 540px, (min-width: 900px) 44vw, calc(100vw - 40px)"
+        alt="Espresso com crema em xícara de cerâmica verde sobre pires, em mesa de madeira, com sofá de linho desfocado ao fundo"
+      />
+    </div>
+  </div>
+</section>
