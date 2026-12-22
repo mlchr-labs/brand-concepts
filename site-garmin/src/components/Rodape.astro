@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-garmin.png';
+
+const redes = [
+  {
+    nome: 'Facebook', href: 'https://www.facebook.com/garmin',
+    icone: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />',
+  },
+  {
+    nome: 'X', href: 'https://x.com/garmin',
+    icone: '<path d="M4 4l11.7 16H20L8.3 4z" /><path d="M4 20l6.8-6.8M13.2 10.8L20 4" />',
+  },
+  {
+    nome: 'Instagram', href: 'https://www.instagram.com/garmin',
+    icone: '<rect x="2.5" y="2.5" width="19" height="19" rx="5" /><circle cx="12" cy="12" r="4.2" /><path d="M17.5 6.5h.01" />',
+  },
+  {
+    nome: 'YouTube', href: 'https://www.youtube.com/garmin',
+    icone: '<path d="M22.5 6.4a2.8 2.8 0 0 0-1.9-2C18.9 4 12 4 12 4s-6.9 0-8.6.4a2.8 2.8 0 0 0-1.9 2A29 29 0 0 0 1 11.8a29 29 0 0 0 .5 5.3A2.8 2.8 0 0 0 3.4 19c1.7.5 8.6.5 8.6.5s6.9 0 8.6-.5a2.8 2.8 0 0 0 1.9-2 29 29 0 0 0 .5-5.2 29 29 0 0 0-.5-5.4z" /><path d="M9.75 15l5.75-3.25L9.75 8.5z" />',
+  },
+];
+
+// traçado de prova: linha ondulada com marcadores de km a cada 144 px
+const L = 1440;
+const yEm = (x: number) => 30 + 15 * Math.sin(x / 105) + 5 * Math.sin(x / 38 + 1);
+let d = `M0 ${yEm(0).toFixed(1)}`;
+for (let x = 6; x <= L; x += 6) d += ` L${x} ${yEm(x).toFixed(1)}`;
+const marcas = Array.from({ length: 11 }, (_, i) => {
+  const x = i * 144;
+  return { x, y: +yEm(x).toFixed(1), cor: i % 2 === 0 ? '#FF6A1A' : '#98A2AF' };
+});
+---
+<footer class="rodape">
+  <svg class="rodape-traco" viewBox="0 0 1440 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <path d={d} fill="none" stroke="#FF6A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+    {marcas.map((m) => <circle cx={m.x} cy={m.y} r="4.5" fill={m.cor} stroke="#0B0D10" stroke-width="2" />)}
+  </svg>
+  <div class="rodape-miolo">
+    <div class="rodape-linha">
+      <Image class="rodape-logo" src={logo} alt="Garmin" widths={[150, 300]} sizes="150px" format="webp" quality={90} />
+      <ul class="redes">
+        {redes.map((r) => (
+          <li>
+            <a href={r.href} target="_blank" rel="noopener noreferrer" aria-label={`Garmin no ${r.nome} (abre em nova aba)`}>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" set:html={r.icone} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <hr class="rodape-div" />
+    <p class="rodape-aviso">Projeto conceitual, sem vínculo com a Garmin. Imagens geradas por IA. Dados ilustrativos.</p>
+  </div>
+</footer>

@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import monoUrl from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
+import km00 from '../assets/km-00.png';
+import relogio from '../assets/relogio.png';
+import Preloader from '../components/Preloader.astro';
+import Abertura from '../components/Abertura.astro';
+import Essenciais from '../components/Essenciais.astro';
+import Fechamento from '../components/Fechamento.astro';
+import Personalize from '../components/Personalize.astro';
+import Prova from '../components/Prova.astro';
+import Rodape from '../components/Rodape.astro';
+
+// mesmos parâmetros do <Foto>/<Picture> do hero, para o preload bater com o srcset real
+async function preloadDe(src: ImageMetadata, widths: number[], quality: number) {
+  const img = await getImage({ src, widths, format: 'avif', quality });
+  return { srcset: img.srcSet.attribute };
+}
+const fundo = await preloadDe(km00, [640, 1024, 1600], 45);
+const relogioHero = await preloadDe(relogio, [720, 1080, 1440], 72);
+
+const descricao = 'Projeto conceitual em que você corre uma maratona de 42,195 km rolando a página, com ritmo e frequência cardíaca sempre à vista no relógio.';
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>42 km · Projeto conceitual Garmin</title>
+    <meta name="description" content={descricao} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0B0D10" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" as="font" type="font/woff2" href={monoUrl} crossorigin />
+    <link rel="preload" as="image" type="image/avif" imagesrcset={relogioHero.srcset} imagesizes="(min-width: 900px) min(106vh, 60vw), 120vw" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" imagesrcset={fundo.srcset} imagesizes="100vw" fetchpriority="high" />
+    <script is:inline>
+      // Só liga o modo animado quando há JS e a pessoa aceita movimento.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const raiz = document.documentElement;
+        raiz.classList.add('animado');
+        // se o script principal não chegar, fica a versão estática
+        setTimeout(() => { if (!raiz.classList.contains('iniciado')) raiz.classList.remove('animado'); }, 12000);
+      }
+    </script>
+  </head>
+  <body>
+    <Preloader />
+    <main>
+      <div class="jornada">
+        <Abertura />
+        <Prova />
+      </div>
+      <Essenciais />
+      <Personalize />
+      <Fechamento />
+    </main>
+    <Rodape />
+    <script src="../scripts/pagina.ts"></script>
+  </body>
+</html>

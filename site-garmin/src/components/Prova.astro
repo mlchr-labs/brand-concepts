@@ -1,0 +1,79 @@
+---
+import { KM_TOTAL, RESUMO, TRECHOS, fmtKm, fmtRitmo, fmtTempo, leituraEm } from '../dados';
+import km00 from '../assets/km-00.png';
+import km10 from '../assets/km-10.png';
+import km21 from '../assets/km-21.png';
+import km30 from '../assets/km-30.png';
+import km42 from '../assets/km-42.png';
+import Foto from './Foto.astro';
+import Mapa from './Mapa.astro';
+import Mostrador from './Mostrador.astro';
+import Relogio from './Relogio.astro';
+
+const cenas = [km00, km10, km21, km30, km42];
+const alts = [
+  'Rua com grades de contenção na hora azul, antes da largada',
+  'Orla com coqueiros ao amanhecer',
+  'Ponte estaiada com o sol nascendo',
+  'Avenida sob luz alaranjada, num dia de calor',
+  'Reta de chegada com pórtico e confete no ar',
+];
+const resumoAria = `Resumo da prova: tempo final ${fmtTempo(RESUMO.tempo)}, ritmo médio ${fmtRitmo(RESUMO.ritmoMedio)} por quilômetro, frequência cardíaca média ${Math.round(RESUMO.fcMedia)} batimentos por minuto, distância ${fmtKm(KM_TOTAL, 3)} quilômetros.`;
+---
+<section id="prova" class="prova" aria-labelledby="prova-titulo">
+  <h2 id="prova-titulo" class="sr">Percurso da maratona, do km 0 ao km 42,195</h2>
+  <div class="palco" data-resumo-aria={resumoAria}>
+    <div class="trechos">
+      {TRECHOS.map((t, i) => {
+        const l = leituraEm(t.kmRef);
+        return (
+          <article class="trecho" data-trecho={t.id}>
+            <div class="cena">
+              <Foto
+                src={cenas[i]!} alt={alts[i]!} larguras={[800, 1280, 1920]} sizes="100vw"
+                class="cena-foto"
+              />
+            </div>
+            <div class="trecho-conteudo">
+              <div class="texto">
+                <p class="rotulo">{t.rotulo}</p>
+                <h3>{t.titulo}</h3>
+                <p class="frase">{t.frase}</p>
+              </div>
+              <div class="estatico">
+                <Mostrador
+                  leitura={l} prefixo={`e${i}`}
+                  rotulo={`Mostrador no quilômetro ${fmtKm(t.kmRef, t.kmRef === KM_TOTAL ? 3 : 2)}: ritmo ${t.kmRef < 0.05 ? 'ainda sem medição' : fmtRitmo(l.ritmo) + ' por quilômetro'}, ${l.fc} batimentos por minuto, zona ${l.zona}, tempo ${fmtTempo(l.tempo)}`}
+                />
+                {i === TRECHOS.length - 1 && (
+                  <dl class="resumo-estatico" aria-label="Resumo da prova">
+                    <div><dt>Tempo final</dt><dd>{fmtTempo(RESUMO.tempo)}</dd></div>
+                    <div><dt>Ritmo médio</dt><dd>{fmtRitmo(RESUMO.ritmoMedio)} /km</dd></div>
+                    <div><dt>FC média</dt><dd>{Math.round(RESUMO.fcMedia)} bpm</dd></div>
+                    <div><dt>Distância</dt><dd>{fmtKm(KM_TOTAL, 3)} km</dd></div>
+                  </dl>
+                )}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="vivo">
+      <div class="calor" aria-hidden="true"></div>
+      <Relogio
+        leitura={leituraEm(0)} prefixo="vivo" vivo resumo gps class="relogio-prova"
+        rotulo="Mostrador do relógio com o GPS pronto, aguardando a largada"
+      />
+      <Mapa />
+      <div class="barra" aria-hidden="true">
+        <div class="barra-topo"><span data-m="barra-km">KM 0,00</span><span>42,195</span></div>
+        <div class="barra-trilho"><i data-m="barra-fill"></i></div>
+      </div>
+    </div>
+
+    <p class="nota">Dados ilustrativos</p>
+    <p class="sr" aria-live="polite" data-anuncio></p>
+  </div>
+</section>

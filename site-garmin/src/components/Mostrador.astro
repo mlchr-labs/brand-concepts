@@ -1,0 +1,121 @@
+---
+/**
+ * Mostrador do relógio em SVG (viewBox 800, centro 400,400).
+ * Serve ao vivo (atualizado por scripts/mostrador.ts) e estático (um por trecho).
+ * Tudo que muda tem data-m="...", para o script mexer só em textContent e atributos.
+ */
+import { KM_TOTAL, ZONA_CORES, fmtKm, fmtRitmo, fmtTempo, type Leitura } from '../dados';
+
+interface Props {
+  leitura: Leitura;
+  prefixo: string;
+  vivo?: boolean;
+  resumo?: boolean;
+  gps?: boolean;
+  dados?: boolean;
+  rotulo: string;
+  class?: string;
+}
+const { leitura, prefixo, vivo = false, resumo = false, gps = false, dados = true, rotulo, class: classe } = Astro.props;
+
+const C = 400;
+const pt = (r: number, graus: number) => {
+  const a = (graus * Math.PI) / 180;
+  return [C + r * Math.cos(a), C + r * Math.sin(a)] as const;
+};
+const f = (n: number) => n.toFixed(2);
+
+// zonas 1 a 5: arco no fundo do mostrador, da esquerda para a direita
+const segmentos = ZONA_CORES.map((cor, i) => {
+  const a0 = 125 - 14 * i;
+  const a1 = a0 - 13;
+  const [x0, y0] = pt(315, a0);
+  const [x1, y1] = pt(315, a1);
+  return { cor, d: `M${f(x0)} ${f(y0)} A315 315 0 0 0 ${f(x1)} ${f(y1)}` };
+});
+
+// um tique por km em volta do anel; mais longo de 5 em 5
+const tiques = Array.from({ length: 42 }, (_, i) => {
+  const g = (i / KM_TOTAL) * 360 - 90;
+  const [x0, y0] = pt(i % 5 === 0 ? 338 : 342, g);
+  const [x1, y1] = pt(350, g);
+  return { d: `M${f(x0)} ${f(y0)} L${f(x1)} ${f(y1)}`, forte: i % 5 === 0 };
+});
+
+const cor = ZONA_CORES[leitura.zona - 1]!;
+const progresso = Math.min(leitura.km / KM_TOTAL, 1);
+const ritmoTxt = leitura.km < 0.05 ? '--:--' : fmtRitmo(leitura.ritmo);
+---
+<svg class={`mostrador ${classe ?? ''}`} viewBox="0 0 800 800" role="img" aria-label={rotulo} data-vivo={vivo ? '' : undefined}>
+  <defs>
+    <radialGradient id={`${prefixo}-brilho`} cx="50%" cy="45%" r="55%">
+      <stop offset="0" stop-color="#19C3E6" stop-opacity=".10" />
+      <stop offset="1" stop-color="#19C3E6" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <circle cx="400" cy="400" r="388" fill="#000" />
+  <circle cx="400" cy="400" r="388" fill={`url(#${prefixo}-brilho)`} class="d-pulso" />
+  <circle data-m="calor" cx="400" cy="400" r="388" fill="#FF6A1A" opacity="0" />
+
+  <!-- anel de progresso da prova -->
+  <circle cx="400" cy="400" r="364" fill="none" stroke="#1C2026" stroke-width="12" />
+  <circle
+    data-m="anel" class="d-anel" cx="400" cy="400" r="364" fill="none" stroke={cor} stroke-width="12"
+    pathLength="100" stroke-dasharray="100 100" stroke-dashoffset={f(100 * (1 - progresso))}
+    transform="rotate(-90 400 400)"
+  />
+  <g fill="none" stroke="#98A2AF" stroke-width="2" stroke-linecap="round">
+    {tiques.map((t) => <path d={t.d} opacity={t.forte ? '.7' : '.32'} />)}
+  </g>
+
+  <!-- zonas de FC -->
+  <g fill="none" stroke-width="12" stroke-linecap="butt">
+    {segmentos.map((s, i) => (
+      <path d={s.d} stroke={s.cor} data-z={i + 1} opacity={i + 1 === leitura.zona ? 1 : 0.22} />
+    ))}
+  </g>
+
+  {gps && (
+    <g data-m="gps">
+      <text x="400" y="236" class="d-rot" text-anchor="middle">GPS</text>
+      <circle cx="400" cy="400" r="130" fill="none" stroke="#1C2026" stroke-width="10" />
+      <circle
+        class="g-arco" cx="400" cy="400" r="130" fill="none" stroke="#7BD34B" stroke-width="10" stroke-linecap="round"
+        pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="0" transform="rotate(-90 400 400)"
+      />
+      <text class="d-rot g-busca" x="400" y="409" text-anchor="middle">BUSCANDO</text>
+      <text class="g-pronto" x="400" y="418" text-anchor="middle" font-size="46">PRONTO</text>
+      <text class="d-rot g-start" x="400" y="612" text-anchor="middle">START · LARGAR</text>
+    </g>
+  )}
+
+  {dados && (
+  <g data-m="dados" opacity={gps && vivo ? '0' : undefined}>
+    <text x="400" y="222" class="d-rot" text-anchor="middle">DISTÂNCIA · KM</text>
+    <text data-m="dist" x="400" y="356" class="d-num d-grande" text-anchor="middle" font-size="160">{fmtKm(leitura.km)}</text>
+
+    <text x="268" y="450" class="d-rot" text-anchor="middle">RITMO /KM</text>
+    <text data-m="ritmo" x="268" y="522" class="d-num" text-anchor="middle" font-size="76">{ritmoTxt}</text>
+    <text x="532" y="450" class="d-rot" text-anchor="middle">FC · BPM</text>
+    <text data-m="fc" x="532" y="522" class="d-num" text-anchor="middle" font-size="76" style={`fill:${cor}`}>{leitura.fc}</text>
+
+    <text x="400" y="584" class="d-rot" text-anchor="middle">TEMPO</text>
+    <text data-m="tempo" x="400" y="644" class="d-num" text-anchor="middle" font-size="60">{fmtTempo(leitura.tempo)}</text>
+    <text data-m="zona" x="400" y="690" class="d-rot d-zona" text-anchor="middle" style={`fill:${cor}`}>ZONA {leitura.zona}</text>
+  </g>
+  )}
+
+  {resumo && (
+    <g data-m="resumo" opacity="0">
+      <text x="400" y="226" class="d-rot" text-anchor="middle" style="fill:#7BD34B">PROVA CONCLUÍDA</text>
+      <text x="400" y="290" class="d-rot" text-anchor="middle">TEMPO FINAL</text>
+      <text data-m="r-tempo" x="400" y="388" class="d-num d-grande" text-anchor="middle" font-size="116">0:00:00</text>
+      <text x="268" y="462" class="d-rot" text-anchor="middle">RITMO MÉDIO</text>
+      <text data-m="r-ritmo" x="268" y="534" class="d-num" text-anchor="middle" font-size="76">0:00</text>
+      <text x="532" y="462" class="d-rot" text-anchor="middle">FC MÉDIA</text>
+      <text data-m="r-fc" x="532" y="534" class="d-num" text-anchor="middle" font-size="76" style="fill:#FF6A1A">0</text>
+      <text x="400" y="596" class="d-rot" text-anchor="middle">DISTÂNCIA · KM</text>
+      <text data-m="r-dist" x="400" y="654" class="d-num" text-anchor="middle" font-size="60">0,000</text>
+    </g>
+  )}
+</svg>

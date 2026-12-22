@@ -1,0 +1,16 @@
+---
+import corrida from '../assets/essenciais-corrida.png';
+import Foto from './Foto.astro';
+---
+<section class="essenciais" aria-labelledby="essenciais-titulo">
+  <div class="ess-fundo">
+    <Foto
+      src={corrida}
+      alt="Corredora de regata branca e legging azul passando por um muro de pedra clara, com um relógio escuro no pulso"
+      larguras={[768, 1280, 1920, 2560]} sizes="100vw" qualidade={60}
+    />
+  </div>
+  <div class="ess-texto">
+    <h2 id="essenciais-titulo" class="ess-titulo">Equipamento à altura do seu treino</h2>
+  </div>
+</section>

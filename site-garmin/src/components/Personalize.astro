@@ -1,0 +1,108 @@
+---
+import type { ImageMetadata } from 'astro';
+import { CABOS, PULSEIRAS } from '../dados';
+import cabosUsbA from '../assets/cabo-usb-a.png';
+import cabosUsbC from '../assets/cabo-usb-c.png';
+import pAmarelo from '../assets/pulseira-amarelo-preto.png';
+import pAzul from '../assets/pulseira-azul-marinho.png';
+import pBranco from '../assets/pulseira-branco.png';
+import pPreto from '../assets/pulseira-preto.png';
+import pRosa from '../assets/pulseira-rosa.png';
+import Foto from './Foto.astro';
+
+const imgCabo: Record<string, ImageMetadata> = { 'usb-c': cabosUsbC, 'usb-a': cabosUsbA };
+const imgPulseira: Record<string, ImageMetadata> = {
+  'amarelo-preto': pAmarelo, 'azul-marinho': pAzul, 'branco': pBranco, 'preto': pPreto, 'rosa': pRosa,
+};
+const traco = 'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
+const icones = {
+  troca: `<path d="M4 8h13l-3-3M20 16H7l3 3" />`,
+  cores: `<circle cx="12" cy="12" r="8.5" /><circle cx="8.5" cy="10.5" r="1" /><circle cx="12" cy="7.8" r="1" /><circle cx="15.5" cy="10.5" r="1" /><path d="M12 20.5c-1.5 0-2-1-1.5-2s1-1.7 2.500-1.700h2.2a2.8 2.8 0 0 0 2.8-2.8" />`,
+  cabo: `<path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0zM12 16v5" />`,
+  dia: `<circle cx="12" cy="12" r="4" /><path d="M12 2.500v2M12 19.500v2M2.5 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400" />`,
+};
+const SIZES_GRANDE = '(min-width: 980px) 48vw, 92vw';
+const SIZES_MINI = '132px';
+---
+<section id="personalize" class="personalize" aria-labelledby="pers-titulo" data-personalize>
+  <div class="pers-miolo">
+    <header class="pers-topo">
+      <p class="pers-sobre">Acessórios</p>
+      <h2 id="pers-titulo" class="pers-titulo">Um Garmin com a sua cara</h2>
+      <p class="pers-apoio">Escolha a pulseira que combina com o seu estilo e troque em segundos sempre que der vontade.</p>
+    </header>
+
+    <div class="pers-grade">
+      <div class="vitrine">
+        <div class="vitrine-imagem" data-grupo-img="pulseira">
+          {PULSEIRAS.map((p, i) => (
+            <div class:list={['camada', { ativa: i === 0 }]} data-variante={p.id}>
+              <Foto src={imgPulseira[p.id]!} alt={p.alt} larguras={[480, 960]} sizes={SIZES_GRANDE} />
+            </div>
+          ))}
+        </div>
+        <div class="vitrine-corpo">
+          <p class="vitrine-cor">Cor: <strong data-cor>{PULSEIRAS[0]!.nome}</strong></p>
+          <fieldset class="opcoes opcoes--cores">
+            <legend class="sr">Cor da pulseira</legend>
+            {PULSEIRAS.map((p, i) => (
+              <label class="swatch">
+                <input type="radio" name="pulseira" value={p.id} data-nome={p.nome} aria-label={p.nome} checked={i === 0} disabled />
+                <span class="swatch-cor" style={`--a:${p.cores[0]};--b:${p.cores[1]}`} aria-hidden="true"></span>
+              </label>
+            ))}
+          </fieldset>
+        </div>
+      </div>
+
+      <ul class="features">
+        <li class="feature">
+          <span class="feature-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" set:html={`<g ${traco}>${icones.troca}</g>`} /></span>
+          <div>
+            <h3>Troca rápida, sem ferramentas</h3>
+            <p>A pulseira nova entra no lugar com um encaixe simples e fica pronta antes de o aquecimento acabar.</p>
+          </div>
+        </li>
+        <li class="feature">
+          <span class="feature-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" set:html={`<g ${traco}>${icones.cores}</g>`} /></span>
+          <div>
+            <h3>Pulseiras de 20 mm em várias cores</h3>
+            <p>Escolha o tom que tem a ver com você e veja na foto como ele fica no relógio.</p>
+          </div>
+        </li>
+        <li class="feature">
+          <span class="feature-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" set:html={`<g ${traco}>${icones.cabo}</g>`} /></span>
+          <div>
+            <h3>Cabo USB-C ou USB-A</h3>
+            <p>Escolha o conector certo e carregue onde for mais prático, no carregador ou direto no computador.</p>
+          </div>
+          <div class="feature-extra">
+            <fieldset class="opcoes">
+              <legend class="sr">Tipo de conector do cabo</legend>
+              {CABOS.map((c, i) => (
+                <label class="segmento">
+                  <input type="radio" name="cabo" value={c.id} checked={i === 0} disabled />
+                  <span>{c.nome}</span>
+                </label>
+              ))}
+            </fieldset>
+            <div class="mini" data-grupo-img="cabo">
+              {CABOS.map((c, i) => (
+                <div class:list={['camada', { ativa: i === 0 }]} data-variante={c.id}>
+                  <Foto src={imgCabo[c.id]!} alt={c.alt} larguras={[264, 528]} sizes={SIZES_MINI} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </li>
+        <li class="feature">
+          <span class="feature-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" set:html={`<g ${traco}>${icones.dia}</g>`} /></span>
+          <div>
+            <h3>Com você o dia inteiro</h3>
+            <p>Use uma pulseira esportiva no longão de manhã e troque por uma mais elegante para o jantar.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

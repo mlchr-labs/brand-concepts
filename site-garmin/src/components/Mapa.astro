@@ -1,0 +1,19 @@
+---
+// Percurso FICTÍCIO, desenhado só para a página. Não é uma prova real.
+const ROTA =
+  'M30 346 C 30 296 92 304 112 262 C 138 210 40 192 70 142 C 96 98 190 132 216 92 C 236 60 270 62 272 32';
+---
+<div class="mapa" data-mapa>
+  <svg viewBox="0 0 300 380" aria-hidden="true" focusable="false">
+    <path data-m="trilha" d={ROTA} fill="none" stroke="#1C2026" stroke-width="8" stroke-linecap="round" />
+    <path data-m="trilha-fina" d={ROTA} fill="none" stroke="#98A2AF" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 6" />
+    <path
+      data-m="rota" d={ROTA} fill="none" stroke="#FF6A1A" stroke-width="5" stroke-linecap="round"
+      pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"
+    />
+    <g data-m="marcas"></g>
+    <circle data-m="marcador-aura" r="12" fill="#FF6A1A" opacity=".25" />
+    <circle data-m="marcador" r="6" fill="#E8ECF1" stroke="#FF6A1A" stroke-width="3" />
+  </svg>
+  <p class="mapa-nota">Rota fictícia</p>
+</div>

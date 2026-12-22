@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import { leituraEm } from '../dados';
+import km00 from '../assets/km-00.png';
+import logo from '../assets/logo-garmin.png';
+import Foto from './Foto.astro';
+import Relogio from './Relogio.astro';
+---
+<section class="abertura" aria-labelledby="titulo">
+  <div class="hero-fundo" aria-hidden="true">
+    <Foto src={km00} alt="" larguras={[640, 1024, 1600]} sizes="100vw" prioridade qualidade={45} />
+  </div>
+  <div class="abertura-texto">
+    <Image class="marca rev" src={logo} alt="Garmin" widths={[200, 400]} sizes="160px" format="webp" quality={90} loading="eager" />
+    <p class="sobretitulo rev">Maratona · 42,195 km</p>
+    <h1 id="titulo" class="rev">Sua maratona inteira no pulso</h1>
+    <p class="abertura-linha rev">Role a página e sinta a prova avançar. Ritmo, frequência cardíaca e tempo atualizados a cada quilômetro, para você decidir com confiança até cruzar a linha de chegada.</p>
+    <a class="largar rev" href="#prova">
+      <svg class="largar-icone" viewBox="0 0 12 14" width="12" height="14" aria-hidden="true" focusable="false"><path d="M1.5 1.2v11.6c0 .5.6.8 1 .5l8.6-5.8c.4-.3.4-.8 0-1.1L2.5.6c-.4-.3-1 0-1 .6z" fill="currentColor"/></svg>
+      <span>Largar</span>
+    </a>
+    <p class="largar-dica rev">ou role para começar</p>
+  </div>
+  <Relogio
+    leitura={leituraEm(0)} prefixo="ab" prioridade gps dados={false} class="relogio-hero"
+    rotulo="Mostrador do relógio com o GPS pronto, aguardando a largada"
+  />
+</section>

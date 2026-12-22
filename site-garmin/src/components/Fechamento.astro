@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-garmin.png';
+---
+<section class="fechamento" aria-labelledby="fecho">
+  <div class="fechamento-miolo">
+    <Image class="marca marca--fecho" src={logo} alt="Garmin" widths={[260, 520]} sizes="220px" format="webp" quality={90} />
+    <h2 id="fecho" class="fecho-frase">Encontre o Garmin da sua próxima prova</h2>
+    <p class="fecho-apoio">Compare os modelos de corrida e escolha o parceiro ideal para os seus próximos quilômetros.</p>
+    <a class="botao" href="https://www.garmin.com.br" target="_blank" rel="noopener noreferrer">
+      Ver os relógios no site oficial da Garmin
+      <span class="sr"> (abre em nova aba)</span>
+    </a>
+  </div>
+</section>

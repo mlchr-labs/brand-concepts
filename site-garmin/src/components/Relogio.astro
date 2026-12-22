@@ -1,0 +1,26 @@
+---
+import type { Leitura } from '../dados';
+import relogio from '../assets/relogio.png';
+import Foto from './Foto.astro';
+import Mostrador from './Mostrador.astro';
+
+interface Props {
+  leitura: Leitura;
+  prefixo: string;
+  vivo?: boolean;
+  resumo?: boolean;
+  gps?: boolean;
+  dados?: boolean;
+  prioridade?: boolean;
+  rotulo: string;
+  class?: string;
+}
+const { leitura, prefixo, vivo = false, resumo = false, gps = false, dados = true, prioridade = false, rotulo, class: classe } = Astro.props;
+---
+<div class={`relogio ${classe ?? ''}`}>
+  <Foto
+    src={relogio} alt="" larguras={[720, 1080, 1440]} sizes="(min-width: 900px) min(106vh, 60vw), 120vw"
+    prioridade={prioridade} qualidade={72} class="relogio-foto"
+  />
+  <Mostrador leitura={leitura} prefixo={prefixo} vivo={vivo} resumo={resumo} gps={gps} dados={dados} rotulo={rotulo} class="relogio-tela" />
+</div>
