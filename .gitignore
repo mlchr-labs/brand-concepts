@@ -1,0 +1,23 @@
+# Só entra o que está liberado aqui: os sites finais e a documentação.
+/*
+!/.gitignore
+!/README.md
+!/site-oakberry/
+!/site-granado/
+!/site-garmin/
+!/site-orfeu/
+!/site-farm-rio/
+
+# Material de geração e referência, fora do build
+/site-*/imagens/
+/site-*/scripts/
+/site-*/produtos/
+/site-*/*.webp
+
+.env
+.env.*
+.DS_Store
+node_modules/
+dist/
+.astro/
+.wrangler/
