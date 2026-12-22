@@ -1,0 +1,8 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props { src: ImageMetadata; tamanho: number; class?: string }
+const { src, tamanho, class: classe } = Astro.props;
+---
+<Image src={src} alt="" width={tamanho * 2} height={tamanho * 2} format="webp" quality={60} loading="eager" decoding="async" class={classe} />

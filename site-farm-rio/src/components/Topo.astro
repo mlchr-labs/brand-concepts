@@ -1,0 +1,30 @@
+---
+import Logo from './Logo.astro';
+import Icone from './Icone.astro';
+const menu = ['Novidades', 'Vestidos', 'Estampas', 'Acessórios'];
+---
+<div class="aviso-topo" id="inicio" data-fundo>
+  <p>Loja conceitual · nada aqui é vendido de verdade</p>
+</div>
+<header class="topo" data-fundo>
+  <div class="topo-in">
+    <a class="marca" href="#produto" aria-label="FARM Rio, projeto conceitual, ir ao produto">
+      <Logo classe="logo logo-topo" />
+    </a>
+    <nav class="menu" aria-label="Categorias (demonstração)">
+      <ul>
+        {menu.map((m) => <li><a href="#" data-demo>{m}</a></li>)}
+      </ul>
+    </nav>
+    <form class="busca" role="search" data-busca>
+      <label class="sr" for="busca">Buscar na loja</label>
+      <input id="busca" type="search" name="q" placeholder="Buscar estampas, vestidos" autocomplete="off" />
+      <button type="submit" aria-label="Buscar"><Icone nome="busca" /></button>
+    </form>
+    <button type="button" class="icone-btn so-mobile" data-demo-btn aria-label="Buscar na loja"><Icone nome="busca" /></button>
+    <button type="button" class="sacola-btn" data-abrir-sacola data-precisa-js disabled aria-haspopup="dialog" aria-label="Abrir sacola, vazia">
+      <Icone nome="sacola" />
+      <span class="selo" data-selo aria-hidden="true" hidden>0</span>
+    </button>
+  </div>
+</header>

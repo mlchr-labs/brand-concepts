@@ -1,0 +1,25 @@
+---
+type Nome = 'sacola' | 'busca' | 'coracao' | 'fechar' | 'anterior' | 'proxima' | 'mais' | 'menos' | 'lixeira' | 'externo' | 'topo' | 'facebook' | 'x' | 'instagram' | 'pinterest' | 'youtube' | 'spotify';
+interface Props { nome: Nome; class?: string }
+const { nome, class: classe } = Astro.props;
+const tracos: Record<Nome, string> = {
+  sacola: 'M5 8h14l-1 12H6zM9 8V6.5a3 3 0 0 1 6 0V8',
+  busca: 'M10.5 17a6.5 6.5 0 1 1 0-13 6.5 6.5 0 0 1 0 13zM15.5 15.5 20 20',
+  coracao: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.600-7 10-7 10z',
+  fechar: 'M6 6l12 12M18 6 6 18',
+  anterior: 'M14.500 5 7.500 12l7 7',
+  proxima: 'M9.500 5l7 7-7 7',
+  mais: 'M12 5v14M5 12h14',
+  menos: 'M5 12h14',
+  lixeira: 'M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12',
+  externo: 'M9 5H5v14h14v-4M13 5h6v6M19 5l-9 9',
+  topo: 'M12 19V5M6 11l6-6 6 6',
+  facebook: 'M14.500 3.500h-2A3.500 3.500 0 0 0 9 7v3H6.500v3.500H9V21h3.500v-7.500H15l.5-3.500h-3V7.500c0-.6.4-1 1-1h2z',
+  x: 'M4 4h4l12 16h-4zM4.500 19.500l6.300-6.800M13.200 10.800 19.500 4.500',
+  instagram: 'M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zM12 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM17 7h.01',
+  pinterest: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10.800 20l1.500-7M9.200 12.300C8.400 9.800 10 8 12.200 8c2 0 3.300 1.300 3.300 3 0 2-1.200 3.500-2.800 3.500-1 0-1.600-.7-1.800-1.200',
+  youtube: 'M3 8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM10 9.500v5l4.500-2.500z',
+  spotify: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM7 9.500c3.500-1 7-.7 10 1M7.800 12.800c2.800-.8 5.500-.5 8 .9M8.500 15.800c2.200-.5 4.200-.3 6 .7',
+};
+---
+<svg class:list={['icone', classe]} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={tracos[nome]} /></svg>

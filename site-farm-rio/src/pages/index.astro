@@ -1,0 +1,87 @@
+---
+import jostLatin from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Preloader from '../components/Preloader.astro';
+import Topo from '../components/Topo.astro';
+import Galeria from '../components/Galeria.astro';
+import Compra from '../components/Compra.astro';
+import Estampa from '../components/Estampa.astro';
+import Hero from '../components/Hero.astro';
+import Estamparia from '../components/Estamparia.astro';
+import Look from '../components/Look.astro';
+import Rodape from '../components/Rodape.astro';
+import Sacola from '../components/Sacola.astro';
+import { ACESSORIOS, ESTAMPAS, ESTAMPA_PADRAO, INFO_ESTAMPAS, VESTIDO } from '../catalogo';
+import { ACESSORIO_IMG, GALERIA, HERO } from '../imagens';
+
+// preload da variante avif do hero (a imagem LCP), com o mesmo srcset/sizes do <picture>
+const preload = await getImage({
+  src: HERO.src, widths: [...HERO.larguras], format: 'avif', quality: HERO.qualidade,
+});
+const principal = GALERIA[ESTAMPA_PADRAO][0]!;
+
+// miniaturas da sacola: URLs finais geradas no build; o navegador só lê, nunca monta HTML com elas
+const miniatura = async (src: typeof principal.src) => (await getImage({ src, width: 160, format: 'webp', quality: 60 })).src;
+const dados = {
+  vestido: Object.fromEntries(await Promise.all(ESTAMPAS.map(async (id) => [id, await miniatura(GALERIA[id][0]!.src)]))),
+  acessorio: Object.fromEntries(await Promise.all(ACESSORIOS.map(async (a) => [a.id, await miniatura(ACESSORIO_IMG[a.id].src)]))),
+};
+
+const descricao = 'Vestido curto de viscose leve em estampas cheias de sol, para trocar com um toque e escolher a sua. Loja conceitual sem vínculo com a FARM Rio, onde nenhum produto é vendido de verdade.';
+---
+<!doctype html>
+<html lang="pt-BR" data-estampa={ESTAMPA_PADRAO}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{VESTIDO.nome} {INFO_ESTAMPAS[ESTAMPA_PADRAO].nome} · Projeto conceitual FARM Rio</title>
+    <meta name="description" content={descricao} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0F7A4D" />
+    <link rel="preload" as="font" type="font/woff2" href={jostLatin} crossorigin />
+    <link rel="preload" as="image" type="image/avif" href={preload.src} imagesrcset={preload.srcSet.attribute} imagesizes={HERO.sizes} fetchpriority="high" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline define:vars={{ lista: ESTAMPAS }}>
+      const raiz = document.documentElement;
+      raiz.classList.add('js');
+      // a estampa do link só vale se estiver na lista; o fundo já nasce na cor certa
+      try {
+        const e = new URLSearchParams(location.search).get('estampa');
+        if (e && lista.includes(e)) raiz.dataset.estampa = e;
+      } catch (_) { /* segue com a padrão */ }
+      // Só liga o modo animado quando há JS e a pessoa aceita movimento.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        raiz.classList.add('animado', 'carregando');
+        // se o script principal não chegar, fica a versão estática
+        setTimeout(() => { if (!raiz.classList.contains('iniciado')) raiz.classList.remove('animado', 'carregando'); }, 12000);
+      }
+    </script>
+  </head>
+  <body>
+    <Preloader />
+    <a class="pular" href="#produto">Pular para o produto</a>
+    <Topo />
+    <Hero />
+    <main id="produto" tabindex="-1" data-fundo>
+      <nav class="migalhas" aria-label="Você está em">
+        <ol>
+          <li><a href="#" data-demo>Moda feminina</a></li>
+          <li><a href="#" data-demo>Vestidos</a></li>
+          <li><span aria-current="page">{VESTIDO.nome} {INFO_ESTAMPAS[ESTAMPA_PADRAO].nome}</span></li>
+        </ol>
+      </nav>
+      <div class="produto">
+        <Galeria />
+        <Compra />
+      </div>
+      <Estampa />
+      <Look />
+      <Estamparia />
+    </main>
+    <Rodape />
+    <Sacola />
+    <script id="dados-loja" type="application/json" set:html={JSON.stringify(dados)} />
+    <script src="../scripts/pagina.ts"></script>
+  </body>
+</html>

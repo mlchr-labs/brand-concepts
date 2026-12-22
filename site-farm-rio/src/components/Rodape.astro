@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import Logo from './Logo.astro';
+import Icone from './Icone.astro';
+import { SELOS, SELO_ALTURA } from '../imagens';
+
+// links inertes: abrem o aviso de demonstração (data-demo), como o menu do topo
+const colunas = [
+  { grupo: 0, titulo: 'Institucional', links: ['A FARM', 'Nossas lojas', 'Trabalhe aqui', 'Multimarcas'] },
+  { grupo: 1, titulo: 'Minha conta', links: ['Meus pedidos', 'Meus desejos'] },
+  { grupo: 1, titulo: 'Fala FARM', links: ['Falar via WhatsApp'] },
+  { grupo: 2, titulo: 'Precisa de ajuda?', links: ['Troca e devolução', 'Entrega', 'Promoções e cupons', 'Políticas', 'Aviso de privacidade'] },
+  { grupo: 3, titulo: 'Sustentabilidade', links: ['Circularidade', 'Gente', 'Cultura', 'Natureza', 'Transparência', 'Re-FARM'] },
+];
+
+// Minha conta e Fala FARM dividem a mesma coluna no desktop
+const grupos = [0, 1, 2, 3].map((g) => colunas.map((c, i) => ({ ...c, i })).filter((c) => c.grupo === g));
+
+const sociais = [
+  { nome: 'Facebook', icone: 'facebook', href: 'https://www.facebook.com/farmrio' },
+  { nome: 'X', icone: 'x', href: 'https://x.com/farmrio' },
+  { nome: 'Instagram', icone: 'instagram', href: 'https://www.instagram.com/farmrio' },
+  { nome: 'Pinterest', icone: 'pinterest', href: 'https://www.pinterest.com/farmrio' },
+  { nome: 'YouTube', icone: 'youtube', href: 'https://www.youtube.com/farmrio' },
+  { nome: 'Spotify', icone: 'spotify', href: 'https://open.spotify.com/user/farmrio' },
+] as const;
+---
+<footer class="rodape" data-fundo>
+  <div class="rodape-in">
+    <h2 class="sr">Mais sobre a loja</h2>
+    <div class="rodape-topo">
+      <p class="rodape-marca"><Logo classe="logo logo-rodape" rotulo="FARM Rio" /></p>
+      <a class="rodape-subir" href="#inicio" data-topo>
+        <Icone nome="topo" /> Topo<span class="sr"> da página</span>
+      </a>
+    </div>
+
+    <div class="rodape-colunas">
+      {grupos.map((g) => (
+        <div class="rodape-grupo">
+          {g.map((c) => (
+            <nav class="coluna" aria-labelledby={`col-${c.i}`}>
+              <h3 class="coluna-titulo" id={`col-${c.i}`} data-coluna-titulo>{c.titulo}</h3>
+              <ul id={`lista-${c.i}`} data-coluna-lista>
+                {c.links.map((l) => <li><a href="#" data-demo>{l}</a></li>)}
+              </ul>
+            </nav>
+          ))}
+        </div>
+      ))}
+    </div>
+
+    <div class="rodape-meio">
+      <ul class="sociais" aria-label="Redes sociais">
+        {sociais.map((s) => (
+          <li>
+            <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`FARM Rio no ${s.nome} (abre em nova aba)`}>
+              <Icone nome={s.icone} />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <ul class="selos" aria-label="Certificações">
+        {SELOS.map((s) => (
+          <li><Image src={s.src} alt={s.alt} height={SELO_ALTURA} densities={[1, 2]} format="avif" quality={70} /></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="rodape-nota">
+      <p>Este é um projeto conceitual, sem vínculo com a FARM Rio. As fotos do vestido Jardim Boho são da FARM Rio. A foto de abertura, as outras estampas e os acessórios foram gerados por IA. Os preços são ilustrativos.</p>
+      <p>
+        <a class="link-externo" href="https://www.farmrio.com.br/vestido-curto-estampado-jardim-boho-jardim-boho_bg-seda-373879-58913/p" target="_blank" rel="noopener noreferrer">
+          Ver o produto original na loja <span class="sr">(abre em nova aba)</span><Icone nome="externo" />
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,25 @@
+---
+import Logo from './Logo.astro';
+import Foto from './Foto.astro';
+import { HERO } from '../imagens';
+/**
+ * Hero institucional: imagem full-bleed (é o LCP da página), logo branco no topo e botão para o produto.
+ * A imagem vem de HERO em src/imagens.ts: trocar a campanha é mudar lá.
+ */
+---
+<section class="hero" aria-label="Destaque da coleção" data-fundo style={`--hero-pos: ${HERO.posicao}`}>
+  <Foto
+    class="hero-img" src={HERO.src} alt={HERO.alt} larguras={[...HERO.larguras]} sizes={HERO.sizes}
+    qualidade={HERO.qualidade} prioridade
+  />
+  <div class="hero-veu" aria-hidden="true"></div>
+  <div class="hero-chamada">
+    <p class="hero-marca"><Logo classe="logo logo-hero" /></p>
+    <p class="hero-sobre">Coleção As Cariocas · Verão 27</p>
+    <p class="hero-titulo">Tecido leve como um pôr do sol na praia</p>
+    <a class="hero-botao" href="#produto">
+      <span>Escolha a sua estampa</span>
+      <svg class="hero-seta" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 4v15m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>

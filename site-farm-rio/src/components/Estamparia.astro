@@ -1,0 +1,20 @@
+---
+import Foto from './Foto.astro';
+import { ESTAMPAS } from '../catalogo';
+import { MODULO } from '../imagens';
+---
+<section class="estamparia" aria-labelledby="estamparia-titulo" data-fundo>
+  <div class="estamparia-mosaico" aria-hidden="true">
+    {ESTAMPAS.map((id) => (
+      <Foto src={MODULO[id]} alt="" larguras={[320, 480, 640, 800]} sizes="(min-width: 900px) 25vw, 50vw" qualidade={58} />
+    ))}
+  </div>
+  <div class="estamparia-painel">
+    <div class="estamparia-texto">
+      <p class="sobretitulo">Estamparia</p>
+      <h2 id="estamparia-titulo">Estampas autênticas para personalidades únicas</h2>
+      <p>Tudo começa pela estampa. Cada desenho ganha cor e forma antes de virar tecido e caimento, por isso cada peça chega com um jeito só dela.</p>
+      <p>As cores vêm do Rio que a gente ama, das flores de quintal, das frutas da feira e do céu azul de verão. Araras, onças e costela-de-adão aparecem pelo caminho para você vestir um pedaço do Brasil e se sentir única onde estiver.</p>
+    </div>
+  </div>
+</section>

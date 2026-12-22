@@ -1,0 +1,23 @@
+---
+import Foto from './Foto.astro';
+import { ESTAMPAS, ESTAMPA_PADRAO, INFO_ESTAMPAS } from '../catalogo';
+import { MODULO } from '../imagens';
+---
+<section class="faixa-estampa" aria-labelledby="estampa-titulo" data-fundo>
+  <div class="faixa-in">
+    <div class="faixa-texto">
+      <p class="sobretitulo">Sua estampa</p>
+      <h2 id="estampa-titulo" data-faixa-nome>{INFO_ESTAMPAS[ESTAMPA_PADRAO].nome}</h2>
+      {ESTAMPAS.map((id) => (
+        <p class="faixa-par" data-faixa-texto={id} hidden={id !== ESTAMPA_PADRAO}>{INFO_ESTAMPAS[id].texto}</p>
+      ))}
+    </div>
+    <div class="faixa-modulo">
+      {ESTAMPAS.map((id) => (
+        <div class="modulo" data-faixa-modulo={id} hidden={id !== ESTAMPA_PADRAO}>
+          <Foto src={MODULO[id]} alt={`Detalhe da estampa ${INFO_ESTAMPAS[id].nome}, no desenho que se repete pelo tecido`} larguras={[360, 560, 760]} sizes="(min-width: 900px) 40vw, 90vw" qualidade={60} />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

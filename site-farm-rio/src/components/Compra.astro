@@ -1,0 +1,111 @@
+---
+import Amostra from './Amostra.astro';
+import Icone from './Icone.astro';
+import { ESTAMPAS, ESTAMPA_PADRAO, INFO_ESTAMPAS, INDISPONIVEIS, TAMANHOS, VESTIDO, QTD_MAX, QTD_MIN, moeda } from '../catalogo';
+import { MODULO } from '../imagens';
+
+const parcela = moeda(Math.round(VESTIDO.preco / VESTIDO.parcelas));
+const info = INFO_ESTAMPAS[ESTAMPA_PADRAO];
+---
+<div class="compra" data-compra>
+  <p class="colecao">Coleção As Cariocas · Verão 27</p>
+  <h1 class="nome">{VESTIDO.nome} <span class="nome-estampa" data-nome-estampa>{info.nome}</span></h1>
+  <p class="ref">Ref. {VESTIDO.referencia}</p>
+
+  <p class="preco">
+    <span class="sr">De {moeda(VESTIDO.precoDe)} por {moeda(VESTIDO.preco)}</span>
+    <s class="preco-de" aria-hidden="true">{moeda(VESTIDO.precoDe)}</s>
+    <strong class="preco-por" aria-hidden="true">{moeda(VESTIDO.preco)}</strong>
+  </p>
+  <p class="parcela">ou {VESTIDO.parcelas}x de {parcela} sem juros <span class="ilustrativo">(preço ilustrativo)</span></p>
+
+  <noscript><p class="aviso-js">Sem JavaScript os controles de compra ficam desativados. As fotos e os textos continuam disponíveis.</p></noscript>
+
+  <form class="form" novalidate data-form>
+    <fieldset class="grupo" data-grupo-estampa>
+      <legend>Estampa: <strong data-estampa-rotulo>{info.nome}</strong></legend>
+      <div class="amostras">
+        {ESTAMPAS.map((id) => (
+          <label class="amostra" data-amostra={id}>
+            <input type="radio" name="estampa" value={id} checked={id === ESTAMPA_PADRAO} data-precisa-js disabled />
+            <span class="bolinha"><Amostra src={MODULO[id]} tamanho={52} /></span>
+            <span class="sr">{INFO_ESTAMPAS[id].nome}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <fieldset class="grupo" tabindex="-1" data-grupo-tamanho aria-describedby="erro-tamanho">
+      <legend>Tamanho</legend>
+      <div class="tamanhos">
+        {TAMANHOS.map((t) => {
+          const esgotado = INDISPONIVEIS.includes(t);
+          return (
+            <label class:list={['tamanho', { esgotado }]}>
+              <input type="radio" name="tamanho" value={t} disabled data-precisa-js={esgotado ? undefined : ''} />
+              <span class="tamanho-rotulo" aria-hidden="true">{t}</span>
+              <span class="sr">{esgotado ? `${t}, indisponível` : t}</span>
+            </label>
+          );
+        })}
+      </div>
+      <p class="erro" id="erro-tamanho" role="alert" data-erro></p>
+      <a class="link-medidas" href="#medidas" data-medidas>Tabela de medidas</a>
+    </fieldset>
+
+    <div class="linha-qtd">
+      <div class="qtd" role="group" aria-labelledby="qtd-rotulo">
+        <span class="qtd-rotulo" id="qtd-rotulo">Quantidade</span>
+        <div class="qtd-ctrl">
+          <button type="button" data-qtd="-1" aria-label="Diminuir quantidade" data-precisa-js disabled><Icone nome="menos" /></button>
+          <output data-qtd-valor aria-live="polite">{QTD_MIN}</output>
+          <button type="button" data-qtd="1" aria-label="Aumentar quantidade" data-precisa-js disabled><Icone nome="mais" /></button>
+        </div>
+      </div>
+      <p class="qtd-dica">Até {QTD_MAX} unidades por item</p>
+    </div>
+
+    <div class="acoes">
+      <button type="submit" class="comprar" data-precisa-js disabled>Adicionar à sacola</button>
+      <button type="button" class="favoritar" data-favoritar aria-pressed="false" aria-label="Favoritar" data-precisa-js disabled>
+        <Icone nome="coracao" />
+      </button>
+    </div>
+  </form>
+
+  <div class="acordeoes">
+    <details>
+      <summary>Descrição</summary>
+      <div class="acordeao-corpo">
+        <p>Vestido curto estampado Jardim Boho. Com alças largas e decote em V com detalhe torcido, traz um toque único e original. A parte de trás é ajustável, proporcionando conforto e ajuste perfeito. Sua modelagem solta permite liberdade de movimento, ideal para dias casuais ou um passeio ao ar livre.</p>
+        <p class="nota">Texto oficial da FARM Rio para o modelo original. As outras estampas foram criadas para este mockup.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Composição</summary>
+      <div class="acordeao-corpo"><p>100% Viscose</p><p>Um tecido fluido e fresco, que cai solto no corpo e acompanha cada passo como a brisa da praia.</p></div>
+    </details>
+    <details id="medidas" data-medidas-alvo>
+      <summary>Tabela de medidas</summary>
+      <div class="acordeao-corpo">
+        <table class="tabela">
+          <caption>Medidas do corpo em centímetros (ilustrativas)</caption>
+          <thead><tr><th scope="col">Tamanho</th><th scope="col">Busto</th><th scope="col">Cintura</th><th scope="col">Quadril</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">PP</th><td>80</td><td>62</td><td>88</td></tr>
+            <tr><th scope="row">P</th><td>84</td><td>66</td><td>92</td></tr>
+            <tr><th scope="row">M</th><td>88</td><td>70</td><td>96</td></tr>
+            <tr><th scope="row">G</th><td>94</td><td>76</td><td>102</td></tr>
+            <tr><th scope="row">GG</th><td>100</td><td>82</td><td>108</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <details>
+      <summary>Trocas e devoluções</summary>
+      <div class="acordeao-corpo">
+        <p>Esta política é fictícia e serve só para o mockup. A primeira troca seria sem custo em até 30 dias, com a peça sem uso e com etiqueta. Como nada aqui é vendido de verdade, não existe pedido para trocar.</p>
+      </div>
+    </details>
+  </div>
+</div>

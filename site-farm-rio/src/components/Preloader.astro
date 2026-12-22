@@ -1,0 +1,22 @@
+---
+import Logo from './Logo.astro';
+import Amostra from './Amostra.astro';
+import { MODULO } from '../imagens';
+import { ESTAMPAS } from '../catalogo';
+/**
+ * Preloader do modo animado: as quatro amostras de estampa chegam girando e se encaixam num trevo.
+ * Fica escondido por padrão; só aparece com `.animado` (ver global.css).
+ * Para leitor de tela vai só "Carregando"; o desenho é decorativo.
+ */
+---
+<div class="preloader" data-preloader>
+  <p class="sr" role="status" data-pre-aviso>Carregando</p>
+  <div class="pre-conteudo" aria-hidden="true">
+    <div class="pre-trevo" data-pre-trevo>
+      {ESTAMPAS.map((id) => <span class="pre-amostra" data-pre-amostra><Amostra src={MODULO[id]} tamanho={96} /></span>)}
+    </div>
+    <p class="pre-marca"><Logo classe="logo logo-pre" rotulo="FARM Rio" /></p>
+    <div class="pre-barra"><i data-pre-barra></i></div>
+    <p class="pre-texto">Abrindo a loja</p>
+  </div>
+</div>

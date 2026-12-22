@@ -1,0 +1,46 @@
+---
+import Foto from './Foto.astro';
+import Icone from './Icone.astro';
+import { ESTAMPAS, ESTAMPA_PADRAO, INFO_ESTAMPAS } from '../catalogo';
+import { GALERIA, PRINCIPAL } from '../imagens';
+---
+<section class="galeria" aria-label="Fotos do produto" data-galeria>
+  <div class="estagio" data-estagio>
+    {ESTAMPAS.map((id) => {
+      const fotos = GALERIA[id];
+      const ativa = id === ESTAMPA_PADRAO;
+      const nome = INFO_ESTAMPAS[id].nome;
+      return (
+        <div class="conj" data-conj={id} hidden={!ativa}>
+          <ol class="minis" aria-label={`Miniaturas, estampa ${nome}`}>
+            {fotos.map((f, i) => (
+              <li>
+                <a class="mini" href={`#foto-${id}-${i + 1}`} data-mini aria-label={`Ver foto ${i + 1} de ${fotos.length}`} aria-current={i === 0 ? 'true' : undefined}>
+                  <Foto src={f.src} alt="" larguras={[120, 240]} sizes="80px" qualidade={55} />
+                </a>
+              </li>
+            ))}
+          </ol>
+          <div class="coluna-trilho">
+            <div class="trilho" data-trilho tabindex="0" role="group" aria-roledescription="carrossel" aria-label={`Fotos, estampa ${nome}`}>
+              {fotos.map((f, i) => (
+                <figure class="slide" id={`foto-${id}-${i + 1}`} data-slide>
+                  <Foto
+                    src={f.src} alt={f.alt} larguras={[...PRINCIPAL.larguras]} sizes={PRINCIPAL.sizes}
+                    qualidade={PRINCIPAL.qualidade} imediata={ativa && i === 0}
+                  />
+                </figure>
+              ))}
+            </div>
+            <button type="button" class="seta seta-ant" data-seta="-1" aria-label="Foto anterior" data-precisa-js disabled><Icone nome="anterior" /></button>
+            <button type="button" class="seta seta-prox" data-seta="1" aria-label="Próxima foto" data-precisa-js disabled><Icone nome="proxima" /></button>
+            <ol class="pontos" aria-hidden="true">
+              {fotos.map((_, i) => <li class="ponto" data-ponto aria-current={i === 0 ? 'true' : undefined}></li>)}
+            </ol>
+          </div>
+        </div>
+      );
+    })}
+  </div>
+  <p class="sr" role="status" data-foto-status></p>
+</section>

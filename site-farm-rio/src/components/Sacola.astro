@@ -1,0 +1,55 @@
+---
+import Icone from './Icone.astro';
+---
+<div class="gaveta" data-gaveta inert>
+  <div class="veu" data-fechar-sacola aria-hidden="true"></div>
+  <aside class="painel" role="dialog" aria-modal="true" aria-labelledby="sacola-titulo" tabindex="-1" data-painel>
+    <header class="painel-topo">
+      <h2 id="sacola-titulo" tabindex="-1">Sua sacola <span class="painel-contagem" data-painel-contagem></span></h2>
+      <button type="button" class="fechar" data-fechar-sacola aria-label="Fechar sacola"><Icone nome="fechar" /></button>
+    </header>
+
+    <div class="vista" data-vista-sacola>
+      <div class="painel-corpo" data-corpo>
+        <div class="frete" data-frete hidden>
+          <p class="frete-texto" data-frete-texto></p>
+          <div class="frete-barra" role="progressbar" aria-label="Progresso para frete grátis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-frete-barra><i></i></div>
+        </div>
+        <p class="desfazer" role="status" data-desfazer hidden>
+          <span data-desfazer-texto></span>
+          <button type="button" data-desfazer-btn>Desfazer</button>
+        </p>
+        <ul class="itens" data-itens></ul>
+        <div class="vazio" data-vazio hidden>
+          <svg class="vazio-desenho" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+            <circle cx="60" cy="60" r="52" fill="#FFC93C"/>
+            <path d="M60 60 30 24c18-6 36 4 30 36zM60 60l36-30c6 18-4 36-36 30zM60 60l30 36c-18 6-36-4-30-36zM60 60 24 90c-6-18 4-36 36-30z" fill="#F2508B"/>
+            <circle cx="60" cy="60" r="9" fill="#0F7A4D"/>
+          </svg>
+          <p class="vazio-titulo">Sua sacola ainda está vazia</p>
+          <p>Escolha a estampa que tem a sua cara e o seu tamanho para começar.</p>
+          <button type="button" class="comprar" data-fechar-sacola>Continuar comprando</button>
+        </div>
+      </div>
+      <footer class="painel-rodape" data-rodape-sacola hidden>
+        <p class="subtotal"><span>Subtotal</span> <strong data-subtotal>R$ 0,00</strong></p>
+        <p class="subtotal-nota">Preços ilustrativos. Frete e parcelas não são calculados.</p>
+        <button type="button" class="comprar" data-finalizar>Finalizar compra</button>
+      </footer>
+    </div>
+
+    <div class="vista demo" data-vista-demo hidden>
+      <div class="painel-corpo demo-corpo">
+        <p class="sobretitulo">Demonstração</p>
+        <h3 class="demo-titulo" tabindex="-1" data-demo-titulo>Esta loja é conceitual</h3>
+        <p>Numa loja de verdade, esta seria a tela de pagamento. Como aqui é só um mockup, não há pagamento, endereço nem cadastro, e nenhum dado seu é pedido ou enviado.</p>
+        <div class="demo-acoes">
+          <button type="button" class="comprar" data-demo-voltar>Voltar para a sacola</button>
+          <button type="button" class="secundario" data-demo-esvaziar>Esvaziar a sacola</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+<p class="sr" role="status" aria-live="polite" data-anuncio></p>

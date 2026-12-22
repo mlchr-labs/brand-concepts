@@ -1,0 +1,25 @@
+---
+import Foto from './Foto.astro';
+import { ACESSORIOS, moeda } from '../catalogo';
+import { ACESSORIO_IMG } from '../imagens';
+---
+<section class="look" aria-labelledby="look-titulo" data-fundo>
+  <div class="look-in">
+    <h2 id="look-titulo">Detalhes para completar o look</h2>
+    <ul class="look-lista">
+      {ACESSORIOS.map((a) => (
+        <li class="cartao">
+          <div class="cartao-foto">
+            <Foto src={ACESSORIO_IMG[a.id].src} alt={ACESSORIO_IMG[a.id].alt} larguras={[320, 480, 640]} sizes="(min-width: 900px) 28vw, 80vw" qualidade={58} />
+          </div>
+          <div class="cartao-corpo">
+            <h3>{a.nome}</h3>
+            <p class="cartao-detalhe">{a.detalhe}</p>
+            <p class="cartao-preco">{moeda(a.preco)}</p>
+            <button type="button" class="adicionar-rapido" data-add-acessorio={a.id} aria-label={`Adicionar ${a.nome} à sacola`} data-precisa-js disabled>Adicionar</button>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
