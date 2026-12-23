@@ -14,9 +14,13 @@ Repositório para compartilhar testes de desenvolvimento web que usam marcas con
 | Orfeu | https://orfeu-demo.dns1-group1245-com.workers.dev |
 | FARM Rio | https://farm-rio-demo.dns1-group1245-com.workers.dev |
 
+## Tecnologia
+
+Os sites foram feitos com [Astro](https://astro.build), para facilitar a criação e o deploy no [Cloudflare](https://workers.cloudflare.com). O build gera arquivos estáticos, publicados no Cloudflare Workers.
+
 ## Como rodar
 
-Cada pasta `site-*` é um projeto [Astro](https://astro.build) independente. É preciso ter Node 22.23.4 ou superior e pnpm.
+Cada pasta `site-*` é um projeto independente. É preciso ter Node 22.23.4 ou superior e pnpm.
 
 ```bash
 cd site-garmin
@@ -25,5 +29,3 @@ pnpm dev
 ```
 
 Para gerar a versão final em `dist/`, use `pnpm build`.
-
-As imagens usadas pelos sites já estão em `src/assets`. O repositório passa de 250 MB, então o clone pode demorar um pouco.
